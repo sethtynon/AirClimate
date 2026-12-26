@@ -55,9 +55,15 @@ export const business = {
       details: ['For full system replacements.', 'We come to your home, look at what you have and give you a price for the new system. The visit and the quote are both free.'],
     },
     {
-      key: 'tune-up', big: '$87', was: 'Normally $150', title: 'First-time tune-up, per system', lead: 'Coupon: $87 first-time tune-up, per system',
-      text: 'For first-time customers. We clean out your system and inspect it to make sure everything is working. Parts and repairs not included.',
-      details: ['For first-time customers only. This is normally a $150 service. We clean out the system, inspect it and look at the sensors to make sure everything is clean and working properly.', 'The price is $87 for each system, for first-time customers. It does not include replacing sensors or any other parts of the equipment, and it does not include repairs. If something needs to be fixed, we’ll give you a price before any work is done.'],
+      key: 'tune-up', big: '$87', was: 'Per system. Normally $150.', title: 'First-time system tune-up', lead: 'Coupon: $87 first-time system tune-up',
+      text: 'For first-time customers. We clean, test and inspect your AC and your furnace. Parts and repairs not included.',
+      details: ['For first-time customers only. This is normally a $150 service. We go through your whole system, inside and out, to make sure everything is clean and working properly.', 'The price is $87 for each system, for first-time customers. It does not include replacing sensors or any other parts of the equipment, and it does not include repairs. If something needs to be fixed, we’ll give you a price before any work is done.'],
+      // The full service list. Shown on the coupon and on the system tune-up page.
+      groups: [
+        { h: 'On the AC', items: ['Clean the outdoor condenser coil', 'Test the capacitor, contactor and wiring', 'Check refrigerant pressures', 'Check the temperature of the air going in and coming out', 'Check and flush the condensate drain line'] },
+        { h: 'On the furnace', items: ['Clean and test the flame sensor and igniter', 'Inspect the burners and heat exchanger', 'Check the venting', 'Test the safety controls', 'Check the electrical connections'] },
+        { h: 'On the whole system', items: ['Check the blower and airflow', 'Check the air filter', 'Look over the sensors', 'Test the thermostat', 'Go over anything that needs attention'] },
+      ],
     },
   ],
 };

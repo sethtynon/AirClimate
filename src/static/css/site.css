@@ -332,6 +332,9 @@ a.rv-name:active { color: var(--brick); }
 .offer-note .ico { flex: none; margin-top: 3px; color: var(--orange); }
 .offer-note b { display: block; }
 #book { scroll-margin-top: var(--s5); }
+.coupon-more .coupon-gh { margin-top: var(--s4); font-weight: 700; }
+.coupon-more ul { margin: 4px 0 0; padding-left: 20px; text-align: left; font-size: 15px; line-height: 1.55; }
+.coupon-more li::marker { color: var(--orange); }
 .coupon-call { text-align: center; margin: var(--s6) 0 0; }
 .coupon-call + .btn-row { margin-top: var(--s3); }
 
@@ -394,6 +397,7 @@ a.rv-name:active { color: var(--brick); }
 .checks .ico { flex: none; margin-top: 2px; width: 22px; height: 22px; padding: 4px; border-radius: 50%; background: var(--orange); color: #fff; stroke-width: 3; }
 .includes { background: #fff; border-radius: var(--r-lg); padding: var(--s6); margin: var(--s7) 0; box-shadow: var(--sh-2); border-left: 6px solid var(--navy); }
 .prose .includes h2 { margin-top: 0; }
+.includes h3 { margin: var(--s5) 0 var(--s3); font-size: 1.15rem; }
 .includes .checks .ico { background: var(--navy); }
 .tip { background: var(--navy); color: var(--cream); border-radius: var(--r-md); padding: var(--s5) var(--s6); margin: var(--s6) 0; }
 .tip .tip-h { display: flex; align-items: center; gap: 8px; font-family: var(--f-display); font-weight: 800; font-size: 1.1rem; color: var(--orange); margin-bottom: 6px; }

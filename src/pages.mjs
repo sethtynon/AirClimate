@@ -19,6 +19,8 @@ const body = (cls = '') => `<body class="${cls}">`;
 const catLink = (c) => `/services/${c.key === 'heatpump' ? 'heat-pump' : c.key === 'air' ? 'air-quality' : c.key}/`;
 export const categoryPath = catLink;
 
+const tuneUp = B.specials.find((o) => o.key === 'tune-up');
+
 // ───────────── shared blocks ─────────────
 function subhero({ crumbs, h1, lead, img, eyebrow = '', actions = true, extra = '' }) {
   return `<section class="subhero">
@@ -76,7 +78,7 @@ function specialsBlock() {
           <a class="btn btn-primary" href="/contact/?offer=${s.key}#book">Use this coupon</a>
           <details class="coupon-more">
             <summary><span>What’s included</span>${icon('chevron', 'ico ico-sm')}</summary>
-            ${s.details.map((d) => `<p>${esc(d)}</p>`).join('')}
+            ${s.details.map((d, i) => `${s.groups && i === s.details.length - 1 ? s.groups.map((g) => `<p class="coupon-gh">${esc(g.h)}</p><ul>${g.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`).join('') + '<p class="coupon-gh">What’s not included</p>' : ''}<p>${esc(d)}</p>`).join('')}
           </details>
         </li>`).join('')}
       </ul>
@@ -315,10 +317,10 @@ ${header(s.category)}
         ${s.sections.map((sec) => `<h2>${esc(sec.h)}</h2><p>${esc(sec.p)}</p>`).join('')}
         <div class="includes">
           <h2>${esc(s.includesTitle)}</h2>
-          <ul class="checks">${s.includes.map((x) => `<li>${icon('check', 'ico ico-sm')}${esc(x)}</li>`).join('')}</ul>
+          ${s.slug === 'ac-tune-up' ? tuneUp.groups.map((g) => `<h3>${esc(g.h)}</h3><ul class="checks">${g.items.map((x) => `<li>${icon('check', 'ico ico-sm')}${esc(x)}</li>`).join('')}</ul>`).join('') : `<ul class="checks">${s.includes.map((x) => `<li>${icon('check', 'ico ico-sm')}${esc(x)}</li>`).join('')}</ul>`}
         </div>
         ${servicePriceBlock(s)}
-        ${s.slug === 'ac-tune-up' ? `<h2>What’s not included</h2><p>${esc(B.specials.find((o) => o.key === 'tune-up').details.at(-1))}</p><a class="urgent-strip strip-navy" href="/contact/?offer=tune-up#book">${icon('tag')}<span><b>First-time customers: $87 tune-up, per system.</b> Normally $150. Use this coupon when you book.</span>${icon('arrow', 'ico ico-sm')}</a>` : ''}
+        ${s.slug === 'ac-tune-up' ? `<h2>What’s not included</h2><p>${esc(tuneUp.details.at(-1))}</p><a class="urgent-strip strip-navy" href="/contact/?offer=tune-up#book">${icon('tag')}<span><b>First-time customers: $87 system tune-up, per system.</b> Normally $150. Use this coupon when you book.</span>${icon('arrow', 'ico ico-sm')}</a>` : ''}
         ${s.slug.startsWith('commercial') ? `<a class="urgent-strip strip-navy" href="/property-management-hvac/">${icon('building')}<span><b>Manage rentals or apartments?</b> Ask for our property manager price sheet.</span>${icon('arrow', 'ico ico-sm')}</a>` : ''}
         <h2>Questions about ${esc(lc(s.name))}</h2>
         ${faqList(faqs)}
