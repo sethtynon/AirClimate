@@ -41,10 +41,23 @@ export const business = {
   mapQuery: '5922 Mitchler Ave, Stockton, CA 95207',
   // Google Business Profile ID, used for the review links. The live feed is netlify/functions/reviews.mjs.
   googlePlaceId: 'ChIJvSNkzg-k6WwRqmUT-Fos2qI',
-  // Specials / promotions cards. EXAMPLES — confirm or edit before launch. Delete all to hide the section.
+  // Coupons on the home page. `details` is the fine print that opens on tap; `lead` is what the lead email says.
+  // Delete all to hide the section.
   specials: [
-    { big: 'FREE', title: 'In-home estimate', text: 'On any new AC, furnace, heat pump or ductless system.' },
-    { big: 'PRIORITY', title: 'Comfort Plan members', text: 'Members move to the front of the line on repair calls.' },
-    { big: 'REBATES', title: 'We do the homework', text: 'We check which utility and manufacturer rebates your new system qualifies for.' },
+    {
+      key: 'second-quote', big: 'FREE', title: 'Second quote on a new system', lead: 'Coupon: free second quote',
+      text: 'Already have a quote from someone else? We’ll come out, take a look and give you ours for free.',
+      details: ['For homeowners who already have a quote from another company for a heating or air conditioning system.', 'We come to your home, look at your system and give you our own quote. The visit and the quote are both free.'],
+    },
+    {
+      key: 'replacement-quote', big: 'FREE', title: 'Quote on a full replacement', lead: 'Coupon: free replacement quote',
+      text: 'Thinking about replacing your whole system? The visit and the quote are free.',
+      details: ['For full system replacements.', 'We come to your home, look at what you have and give you a price for the new system. The visit and the quote are both free.'],
+    },
+    {
+      key: 'tune-up', big: '$87', title: 'First-time tune-up', lead: 'Coupon: $87 first-time tune-up',
+      text: 'We clean out your system and inspect it to make sure everything is working. Parts and repairs not included.',
+      details: ['For your first tune-up with us. We clean out the system, inspect it and look at the sensors to make sure everything is clean and working properly.', 'The $87 does not include replacing sensors or any other parts of the equipment, and it does not include repairs. If something needs to be fixed, we’ll give you a price before any work is done.'],
+    },
   ],
 };

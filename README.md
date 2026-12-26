@@ -66,6 +66,6 @@ conversion once per real submission.
 2. ~~Form handler~~ done: leads go to **Netlify Forms**. In Netlify: Forms → *Enable form detection*, redeploy, then Site configuration → Notifications → Emails and webhooks → *Form submission notifications* → add the email address that should get leads.
 3. Replace the stand-in Unsplash photos in `src/data/photos.mjs` with real photos of your team, trucks and installs.
 4. Live Google reviews: set `GOOGLE_PLACES_API_KEY` in Netlify → Environment variables (Google Cloud → Places API (New)) and redeploy. Without it the home page shows only the two Google links. Code: `netlify/functions/reviews.mjs`.
-5. Confirm the three `specials` cards, Comfort Plan details/pricing, and whether you offer after-hours service and financing.
+5. Coupons live in `specials` in `business.mjs`. Confirm Comfort Plan details/pricing, and whether you offer after-hours service and financing.
 6. Keep `mapQuery` as the street address. A business-name search makes Google show other businesses on the map.
 7. Submit `sitemap.xml` in Google Search Console.

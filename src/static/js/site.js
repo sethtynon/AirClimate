@@ -194,6 +194,15 @@
     show(0, false);
   });
 
+  // ── Coupon links (/contact/?offer=tune-up): show the coupon and put it on the lead ──
+  var offer = params.get('offer');
+  if (offer) document.querySelectorAll('[data-offer]').forEach(function (n) {
+    if (n.getAttribute('data-offer') !== offer) return;
+    n.hidden = false;
+    var f = n.parentNode.querySelector('form [name="interest"]');
+    if (f) f.value = n.getAttribute('data-lead');
+  });
+
   // ── Live Google reviews: fetched only when the visitor scrolls near them ──
   var rv = document.querySelector('[data-reviews]');
   if (rv && window.fetch && 'IntersectionObserver' in window) {

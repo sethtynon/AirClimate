@@ -72,9 +72,15 @@ function specialsBlock() {
           <p class="coupon-big">${esc(s.big)}</p>
           <p class="coupon-title">${esc(s.title)}</p>
           <p class="coupon-text">${esc(s.text)}</p>
+          <a class="btn btn-primary" href="/contact/?offer=${s.key}#book">Use this coupon</a>
+          <details class="coupon-more">
+            <summary><span>What’s included</span>${icon('chevron', 'ico ico-sm')}</summary>
+            ${s.details.map((d) => `<p>${esc(d)}</p>`).join('')}
+          </details>
         </li>`).join('')}
       </ul>
-      <div class="btn-row center">${bookBtn('Claim an offer')}${callBtn()}</div>
+      <p class="coupon-call">Or call and mention the coupon.</p>
+      <div class="btn-row center">${callBtn()}</div>
     </div>
   </section>`;
 }
@@ -504,7 +510,7 @@ ${header('about')}
   ${subhero({ crumbs, h1: 'Book service', lead: 'Answer a few quick questions and we’ll call you back to confirm a time. Or call — it’s the fastest way to reach us.', img: photo('condenser-blue', 1600, 700), eyebrow: 'Contact', actions: false })}
   <section class="section section-cream">
     <div class="wrap contact-grid">
-      <div class="contact-quiz">${quiz({ steps: generalSteps, title: 'Book online', interest: 'Website booking' })}</div>
+      <div class="contact-quiz" id="book">${(B.specials || []).map((s) => `<p class="offer-note" data-offer="${s.key}" data-lead="${esc(s.lead)}" hidden>${icon('tag', 'ico ico-sm')}<span><b>Your coupon: ${esc(s.big === 'FREE' ? `Free ${s.title.toLowerCase()}` : `${s.big} ${s.title.toLowerCase()}`)}</b> ${esc(s.details[s.details.length - 1])}</span></p>`).join('')}${quiz({ steps: generalSteps, title: 'Book online', interest: 'Website booking' })}</div>
       <div class="contact-info">
         <a class="big-phone" href="${B.phoneHref}">${icon('phone')}<span><small>Call or text</small>${B.phone}</span></a>
         <dl class="facts">

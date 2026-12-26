@@ -313,7 +313,26 @@ a.rv-name:active { color: var(--brick); }
 .coupon-logo { height: 46px; width: auto; margin: 0 auto var(--s4); }
 .coupon-big { font-family: var(--f-display); font-weight: 800; font-size: clamp(2.1rem, 3.6vw, 2.8rem); line-height: 1; color: var(--orange); letter-spacing: -0.03em; margin-bottom: 6px; }
 .coupon-title { font-family: var(--f-display); font-weight: 700; font-size: 1.2rem; margin-bottom: 6px; }
-.coupon-text { color: var(--muted); font-size: 15.5px; margin: 0; }
+.coupon { display: flex; flex-direction: column; align-items: center; }
+.coupon-text { color: var(--muted); font-size: 15.5px; margin: 0 0 var(--s4); }
+.coupons { align-items: start; }
+@media (min-width: 1001px) { .coupon-text { min-height: 5.1em; } }
+.coupon-more { width: 100%; margin-top: var(--s3); }
+.coupon-more summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 10px 8px; font-weight: 700; border-radius: 6px; }
+.coupon-more summary::-webkit-details-marker { display: none; }
+.coupon-more summary:hover { color: var(--brick); }
+.coupon-more summary:active { opacity: .8; }
+.coupon-more summary:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+.coupon-more summary .ico { color: var(--orange); transition: transform .35s var(--ease); }
+.coupon-more[open] summary .ico { transform: rotate(180deg); }
+.coupon-more p { margin: var(--s2) 0 0; text-align: left; font-size: 15px; line-height: 1.6; }
+.offer-note { display: flex; gap: var(--s3); margin: 0 0 var(--s4); padding: var(--s4) var(--s5); background: #fff; border: 3px dashed var(--navy); border-radius: var(--r-md); font-size: 15.5px; line-height: 1.55; }
+.offer-note[hidden] { display: none; }
+.offer-note .ico { flex: none; margin-top: 3px; color: var(--orange); }
+.offer-note b { display: block; }
+#book { scroll-margin-top: var(--s5); }
+.coupon-call { text-align: center; margin: var(--s6) 0 0; }
+.coupon-call + .btn-row { margin-top: var(--s3); }
 
 /* ───────── Areas: map + pills ───────── */
 .areas-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: var(--s6); align-items: stretch; }
