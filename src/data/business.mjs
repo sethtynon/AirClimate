@@ -45,16 +45,6 @@ export const business = {
   // Delete all to hide the section.
   specials: [
     {
-      key: 'second-quote', big: 'FREE', title: 'Second quote on a new system', lead: 'Coupon: free second quote',
-      text: 'Already have a quote from someone else? We’ll come out, take a look and give you ours for free.',
-      details: ['For homeowners who already have a quote from another company for a heating or air conditioning system.', 'We come to your home, look at your system and give you our own quote. The visit and the quote are both free.'],
-    },
-    {
-      key: 'replacement-quote', big: 'FREE', title: 'Quote on a full replacement', lead: 'Coupon: free replacement quote',
-      text: 'Thinking about replacing your whole system? The visit and the quote are free.',
-      details: ['For full system replacements.', 'We come to your home, look at what you have and give you a price for the new system. The visit and the quote are both free.'],
-    },
-    {
       key: 'tune-up', big: '$87', was: 'Per system. Normally $150.', title: 'First-time system tune-up', lead: 'Coupon: $87 first-time system tune-up',
       text: 'For first-time customers. We clean, test and inspect your AC and your furnace. Parts and repairs not included.',
       details: ['For first-time customers only. This is normally a $150 service. We go through your whole system, inside and out, to make sure everything is clean and working properly.', 'The price is $87 for each system, for first-time customers. It does not include replacing sensors or any other parts of the equipment, and it does not include repairs. If something needs to be fixed, we’ll give you a price before any work is done.'],
@@ -64,6 +54,16 @@ export const business = {
         { h: 'On the furnace', items: ['Clean and test the flame sensor and igniter', 'Inspect the burners and heat exchanger', 'Check the venting', 'Test the safety controls', 'Check the electrical connections'] },
         { h: 'On the whole system', items: ['Check the blower and airflow', 'Check the air filter', 'Look over the sensors', 'Test the thermostat', 'Go over anything that needs attention'] },
       ],
+    },
+    {
+      key: 'second-quote', big: 'FREE', title: 'Second quote on a new system', lead: 'Coupon: free second quote',
+      text: 'Already have a quote from someone else? We’ll come out, take a look and give you ours for free.',
+      details: ['For homeowners who already have a quote from another company for a heating or air conditioning system.', 'We come to your home, look at your system and give you our own quote. The visit and the quote are both free.'],
+    },
+    {
+      key: 'replacement-quote', big: 'FREE', title: 'Quote on a full replacement', lead: 'Coupon: free replacement quote',
+      text: 'Thinking about replacing your whole system? The visit and the quote are free.',
+      details: ['For full system replacements.', 'We come to your home, look at what you have and give you a price for the new system. The visit and the quote are both free.'],
     },
   ],
 };

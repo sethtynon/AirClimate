@@ -283,7 +283,7 @@ p { margin: 0 0 1em; }
 .rv-score .review-stars { margin: 0; }
 .gmp { font: 400 16px Roboto, sans-serif; letter-spacing: normal; white-space: nowrap; color: #5e5e5e; }
 .rv-count { white-space: nowrap; }
-[data-rv-more], [data-rv-fallback][hidden] { display: none; }
+.rv-dots, [data-rv-fallback][hidden] { display: none; }
 .rv-by { display: flex; align-items: center; gap: var(--s3); margin-bottom: var(--s3); }
 .rv-by img { width: 44px; height: 44px; border-radius: 50%; }
 .rv-name { display: block; font-weight: 700; color: var(--navy); text-decoration: none; }
@@ -370,6 +370,7 @@ a.rv-name:active { color: var(--brick); }
 
 /* ───────── CTA band ───────── */
 .cta-band { background: var(--navy); color: var(--cream); padding: var(--s7) 0 clamp(64px, 8vw, 104px); text-align: center; }
+.cta-quiz { max-width: 620px; margin: var(--s6) auto; text-align: left; }
 .cta-band h2 { font-size: clamp(2rem, 4.6vw, 3.3rem); max-width: 18ch; margin: 0 auto; }
 .cta-p { max-width: 40em; margin: 0 auto; color: rgb(243 234 217 / .82); font-size: 1.1rem; }
 
@@ -710,8 +711,13 @@ a.rv-name:active { color: var(--brick); }
   .svc-cards, .svc-cards-4, .coupons, .reviews, .how, .county-grid, .checks, .perks, .facts { grid-template-columns: 1fr; }
   /* Long lists: show four, the button below opens the full page */
   .phone-4 > :nth-child(n + 5) { display: none; }
-  .rv-short > :nth-child(n + 4) { display: none; }
-  [data-rv-more]:not([hidden]) { display: flex; }
+  /* Reviews: swipe sideways, with the next card peeking in */
+  .reviews:not([hidden]) { display: flex; gap: var(--s3); margin: 0 calc(-1 * var(--gutter)); padding: 4px var(--gutter) 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--gutter); -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .reviews::-webkit-scrollbar { display: none; }
+  .reviews .review { flex: 0 0 86%; scroll-snap-align: start; }
+  .rv-dots:not([hidden]) { display: flex; justify-content: center; gap: 8px; }
+  .rv-dots span { width: 9px; height: 9px; border-radius: 50%; background: var(--navy); opacity: .22; transition: opacity .25s var(--ease-out), transform .25s var(--ease); }
+  .rv-dots .on { opacity: 1; transform: scale(1.2); }
   .section { padding-top: 48px; padding-bottom: 48px; }
   .sec-head { margin-bottom: var(--s5); }
   .review { padding: var(--s5); }

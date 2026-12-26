@@ -65,7 +65,7 @@ function workGallery(from = 'paper') {
 
 function specialsBlock() {
   if (!B.specials?.length) return '';
-  return `<section class="section section-cream">
+  return `<section class="section section-paper">
     <div class="wrap">
       ${sectionHead({ eyebrow: 'Specials & promotions', h: 'Ways to save on heating & air', cls: 'center' })}
       <ul class="coupons">${B.specials.map((s) => `
@@ -96,7 +96,7 @@ function reviewsBlock(from = 'cream') {
       ${sectionHead({ h: 'What our customers say', cls: 'center' })}
       <div class="rv-score" data-rv-score hidden></div>
       <ul class="reviews" data-rv-list hidden></ul>
-      <div class="btn-row center" data-rv-more hidden><button class="btn btn-outline" type="button">Show more reviews</button></div>
+      <div class="rv-dots" data-rv-dots aria-hidden="true" hidden></div>
       <div class="btn-row center" data-rv-fallback><a class="btn btn-primary" href="https://search.google.com/local/reviews?placeid=${B.googlePlaceId}" target="_blank" rel="noopener">Read our Google reviews</a></div>
     </div>
   </section>`;
@@ -173,52 +173,20 @@ ${header()}
 
   ${reviewsBlock('cream')}
 
-  ${calcSection({ from: 'paper' })}
+  ${specialsBlock()}
 
-  ${workGallery('cream')}
+  ${calcSection({ from: 'cream' })}
 
-  <section class="section section-paper">
-    <div class="wrap about-split">
-      <div class="about-photo">
-        <span class="framed"><img src="${photo('techHands', 900, 1000)}" alt="Technician checking refrigerant pressures on an AC unit" loading="lazy" width="900" height="1000"><span class="tint" aria-hidden="true"></span></span>
-      </div>
-      <div class="about-copy">
-        ${sectionHead({ eyebrow: 'About us', h: 'Comfort you can count on, from people who tell you the truth' })}
-        <p>Air Climate is a Stockton heating and cooling company. We’d rather fix a ten-year-old AC for a fair price than talk you into a system you don’t need — and when replacement does make sense, we’ll show you why with real numbers.</p>
-        <p>From furnace repairs on a foggy January morning to a full heat pump conversion, every job gets the same thing: a real diagnosis, a price you approve before we start, and a clean job site when we leave.</p>
-        <div class="btn-row">${bookBtn('About us', '/about/')}${callBtn()}</div>
-      </div>
-    </div>
-  </section>
+  ${workGallery('paper')}
 
   <section class="section section-cream">
     <div class="wrap">
-      ${sectionHead({ eyebrow: 'Why Air Climate', h: 'Why Stockton calls us', cls: 'center' })}
+      ${sectionHead({ eyebrow: 'About us', h: 'Why Stockton calls us', p: 'Air Climate is a Stockton heating and cooling company. We’d rather fix a ten-year-old AC for a fair price than talk you into a system you don’t need. When replacement does make sense, we’ll show you why with real numbers.', cls: 'center' })}
       ${whyTiles()}
+      <a class="urgent-strip strip-navy" href="/comfort-plan/">${icon('shield')}<span><b>The Comfort Plan.</b> Two tune-ups a year, priority scheduling and member savings on repairs.</span>${icon('arrow', 'ico ico-sm')}</a>
+      <p class="center more-link"><a class="text-link" href="/about/">More about us ${icon('arrow', 'ico ico-xs')}</a></p>
     </div>
   </section>
-
-  <section class="section section-paper plan-sec">
-    <div class="wrap plan-split">
-      <div class="plan-card">
-        <p class="plan-script">The Comfort Plan</p>
-        <ul>
-          <li>${icon('check', 'ico ico-sm')}Spring AC tune-up</li>
-          <li>${icon('check', 'ico ico-sm')}Fall heating tune-up</li>
-          <li>${icon('check', 'ico ico-sm')}Priority scheduling</li>
-          <li>${icon('check', 'ico ico-sm')}Member savings on repairs</li>
-        </ul>
-        <a class="btn btn-primary btn-block" href="/comfort-plan/">See plan details</a>
-      </div>
-      <div>
-        ${sectionHead({ eyebrow: 'Maintenance plan', h: 'Two tune-ups a year. Zero surprises in July.' })}
-        <p>Most breakdowns we see in summer started months earlier as a weak capacitor, a clogged drain or a dirty coil. Comfort Plan members get both seasonal tune-ups scheduled for them — plus priority when something does go wrong.</p>
-        <div class="btn-row">${bookBtn('Join the plan', '/comfort-plan/')}${callBtn()}</div>
-      </div>
-    </div>
-  </section>
-
-  ${specialsBlock()}
 
   ${areasSection(cities, { from: 'paper' })}
 
@@ -230,7 +198,16 @@ ${header()}
     </div>
   </section>
 </main>
-${ctaBand({ from: 'cream' })}
+${wave('cream', 'navy')}
+<section class="cta-band" id="book">
+  <div class="wrap cta-in">
+    <h2>Book your visit</h2>
+    ${rule('rule-center')}
+    <p class="cta-p">Tell us what you need and we’ll call you back to confirm a time.</p>
+    <div class="cta-quiz">${quiz({ steps: generalSteps, title: 'Book online', interest: 'Website booking' })}</div>
+    <div class="btn-row center">${callBtn('btn-outline-light')}</div>
+  </div>
+</section>
 ${footer(cities)}`;
 }
 

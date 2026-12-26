@@ -242,10 +242,16 @@
         on.appendChild(el('span', 'gmp', 'Google Maps')); score.appendChild(on);
         d.reviews.forEach(function (r) { list.appendChild(card(r)); });
         score.hidden = false; list.hidden = false;
-        var more = rv.querySelector('[data-rv-more]');
-        if (d.reviews.length > 3) { // phones show three, then a button (see .rv-short in site.css)
-          list.classList.add('rv-short'); more.hidden = false;
-          more.firstChild.addEventListener('click', function () { list.classList.remove('rv-short'); more.hidden = true; var a = list.children[3].querySelector('a, button'); if (a) a.focus({ preventScroll: true }); });
+        // Phones: the cards are a swipe row (site.css) and the dots show which one you're on.
+        var dots = rv.querySelector('[data-rv-dots]');
+        if (d.reviews.length > 1) {
+          d.reviews.forEach(function (r, k) { dots.appendChild(el('span', k ? '' : 'on')); });
+          dots.hidden = false;
+          list.addEventListener('scroll', function () {
+            var end = list.scrollLeft + list.clientWidth >= list.scrollWidth - 4;
+            var at = end ? list.children.length - 1 : Math.round(list.scrollLeft / (list.children[1].offsetLeft - list.children[0].offsetLeft));
+            for (var k = 0; k < dots.children.length; k++) dots.children[k].className = k === at ? 'on' : '';
+          }, { passive: true });
         }
       }).catch(function () { fallback.hidden = false; });
     }, { rootMargin: '600px' });
