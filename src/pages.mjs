@@ -317,6 +317,7 @@ ${header(s.category)}
           <ul class="checks">${s.includes.map((x) => `<li>${icon('check', 'ico ico-sm')}${esc(x)}</li>`).join('')}</ul>
         </div>
         ${servicePriceBlock(s)}
+        ${s.slug === 'ac-tune-up' ? `<h2>What’s not included</h2><p>${esc(B.specials.find((o) => o.key === 'tune-up').details.at(-1))}</p><a class="urgent-strip strip-navy" href="/contact/?offer=tune-up#book">${icon('tag')}<span><b>$87 first-time tune-up, per system.</b> Use this coupon when you book.</span>${icon('arrow', 'ico ico-sm')}</a>` : ''}
         ${s.slug.startsWith('commercial') ? `<a class="urgent-strip strip-navy" href="/property-management-hvac/">${icon('building')}<span><b>Manage rentals or apartments?</b> Ask for our property manager price sheet.</span>${icon('arrow', 'ico ico-sm')}</a>` : ''}
         <h2>Questions about ${esc(lc(s.name))}</h2>
         ${faqList(faqs)}
