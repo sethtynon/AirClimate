@@ -55,9 +55,9 @@ export const business = {
       details: ['For full system replacements.', 'We come to your home, look at what you have and give you a price for the new system. The visit and the quote are both free.'],
     },
     {
-      key: 'tune-up', big: '$87', title: 'First-time tune-up', lead: 'Coupon: $87 first-time tune-up',
+      key: 'tune-up', big: '$87', title: 'First-time tune-up, per system', lead: 'Coupon: $87 first-time tune-up, per system',
       text: 'We clean out your system and inspect it to make sure everything is working. Parts and repairs not included.',
-      details: ['For your first tune-up with us. We clean out the system, inspect it and look at the sensors to make sure everything is clean and working properly.', 'The $87 does not include replacing sensors or any other parts of the equipment, and it does not include repairs. If something needs to be fixed, we’ll give you a price before any work is done.'],
+      details: ['For your first tune-up with us. We clean out the system, inspect it and look at the sensors to make sure everything is clean and working properly.', 'The price is $87 for each system. It does not include replacing sensors or any other parts of the equipment, and it does not include repairs. If something needs to be fixed, we’ll give you a price before any work is done.'],
     },
   ],
 };
