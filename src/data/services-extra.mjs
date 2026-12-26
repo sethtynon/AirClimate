@@ -44,8 +44,8 @@ export const extraServices = [
     name: 'AC tune-up',
     h1: 'AC tune-ups in Stockton',
     metaTitle: '$87 AC Tune-Up Stockton CA | First-Time Tune-Up | Air Climate',
-    metaDesc: 'First-time AC tune-up in Stockton for $87 per system. We clean out your system, inspect it and look at the sensors. Parts and repairs not included.',
-    lead: 'Your first tune-up with us is $87 per system. We clean out your system and inspect it to make sure everything is working. Parts and repairs not included.',
+    metaDesc: 'First-time customers get an AC tune-up in Stockton for $87 per system, normally $150. We clean and inspect your system. Parts and repairs not included.',
+    lead: 'First-time customers get a tune-up for $87 per system. It’s normally a $150 service. We clean out your system and inspect it to make sure everything is working. Parts and repairs not included.',
     signsTitle: 'Book a tune-up if',
     signs: [
       'Your AC hasn’t been serviced in the last 12 months',
@@ -65,7 +65,7 @@ export const extraServices = [
       { h: 'Why Valley ACs need it most', p: 'Dust from farm fields, pollen and long stretches over 100° are hard on outdoor units here. Getting the system cleaned and looked over before summer is a good way to start the season.' },
     ],
     faqs: [
-      { q: 'How much is an AC tune-up?', a: 'Your first tune-up with us is $87 per system. That covers cleaning out the system and inspecting it. Parts and repairs are not included.' },
+      { q: 'How much is an AC tune-up?', a: 'It’s $87 per system for first-time customers. It’s normally a $150 service. That covers cleaning out the system and inspecting it. Parts and repairs are not included.' },
       { q: 'What if you find a problem?', a: 'We’ll show you what we found and give you a price before any work is done.' },
       { q: 'When should I schedule an AC tune-up?', a: 'March through May is ideal, before the heat and before the busy season.' },
       { q: 'Is a tune-up part of the Comfort Plan?', a: 'Yes. Comfort Plan members get a spring AC tune-up and a fall heating tune-up every year.' },

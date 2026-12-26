@@ -70,6 +70,7 @@ function specialsBlock() {
         <li class="coupon">
           <img src="/assets/img/logo-navy.png" alt="" width="680" height="226" loading="lazy" class="coupon-logo">
           <p class="coupon-big">${esc(s.big)}</p>
+          ${s.was ? `<p class="coupon-was">${esc(s.was)}</p>` : ''}
           <p class="coupon-title">${esc(s.title)}</p>
           <p class="coupon-text">${esc(s.text)}</p>
           <a class="btn btn-primary" href="/contact/?offer=${s.key}#book">Use this coupon</a>
@@ -317,7 +318,7 @@ ${header(s.category)}
           <ul class="checks">${s.includes.map((x) => `<li>${icon('check', 'ico ico-sm')}${esc(x)}</li>`).join('')}</ul>
         </div>
         ${servicePriceBlock(s)}
-        ${s.slug === 'ac-tune-up' ? `<h2>What’s not included</h2><p>${esc(B.specials.find((o) => o.key === 'tune-up').details.at(-1))}</p><a class="urgent-strip strip-navy" href="/contact/?offer=tune-up#book">${icon('tag')}<span><b>$87 first-time tune-up, per system.</b> Use this coupon when you book.</span>${icon('arrow', 'ico ico-sm')}</a>` : ''}
+        ${s.slug === 'ac-tune-up' ? `<h2>What’s not included</h2><p>${esc(B.specials.find((o) => o.key === 'tune-up').details.at(-1))}</p><a class="urgent-strip strip-navy" href="/contact/?offer=tune-up#book">${icon('tag')}<span><b>First-time customers: $87 tune-up, per system.</b> Normally $150. Use this coupon when you book.</span>${icon('arrow', 'ico ico-sm')}</a>` : ''}
         ${s.slug.startsWith('commercial') ? `<a class="urgent-strip strip-navy" href="/property-management-hvac/">${icon('building')}<span><b>Manage rentals or apartments?</b> Ask for our property manager price sheet.</span>${icon('arrow', 'ico ico-sm')}</a>` : ''}
         <h2>Questions about ${esc(lc(s.name))}</h2>
         ${faqList(faqs)}
