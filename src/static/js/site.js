@@ -194,6 +194,49 @@
     show(0, false);
   });
 
+  // ── Live Google reviews: fetched only when the visitor scrolls near them ──
+  var rv = document.querySelector('[data-reviews]');
+  if (rv && window.fetch && 'IntersectionObserver' in window) {
+    var STAR = '<svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>';
+    var el = function (tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+    var web = function (u) { return /^https:\/\//.test(u || ''); };
+    var link = function (n, href) { n.href = href; n.target = '_blank'; n.rel = 'noopener'; return n; };
+    var stars = function (r) {
+      var s = el('span', 'review-stars'); s.setAttribute('role', 'img'); s.setAttribute('aria-label', r + ' out of 5 stars');
+      for (var k = 1; k <= 5; k++) { s.insertAdjacentHTML('beforeend', STAR); if (k > Math.round(r)) s.lastChild.setAttribute('class', 'ico ico-sm off'); }
+      return s;
+    };
+    var card = function (r) {
+      var li = el('li', 'review'), by = el('div', 'rv-by'), who = el('div');
+      if (web(r.photo)) { var im = el('img'); im.alt = ''; im.width = im.height = 44; im.referrerPolicy = 'no-referrer'; im.src = r.photo; by.appendChild(im); }
+      who.appendChild(web(r.profile) ? link(el('a', 'rv-name', r.name), r.profile) : el('span', 'rv-name', r.name));
+      who.appendChild(el('span', 'rv-when', r.when));
+      by.appendChild(who); li.appendChild(by); li.appendChild(stars(r.rating));
+      var p = el('p', 'rv-text', r.text); li.appendChild(p);
+      if (r.text.length > 260) {
+        p.classList.add('clamp');
+        var more = el('button', 'rv-more', 'Read more'); more.type = 'button'; more.setAttribute('aria-expanded', 'false');
+        more.addEventListener('click', function () { var cut = p.classList.toggle('clamp'); more.textContent = cut ? 'Read more' : 'Show less'; more.setAttribute('aria-expanded', String(!cut)); });
+        li.appendChild(more);
+      }
+      return li;
+    };
+    var seen = new IntersectionObserver(function (en) {
+      if (!en.some(function (x) { return x.isIntersecting; })) return;
+      seen.disconnect();
+      fetch('/api/reviews').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+        if (!d.reviews || !d.reviews.length) return;
+        var score = rv.querySelector('[data-rv-score]'), list = rv.querySelector('[data-rv-list]');
+        score.appendChild(el('b', '', Number(d.rating).toFixed(1))); score.appendChild(stars(d.rating));
+        score.appendChild(el('span', '', d.count + (d.count === 1 ? ' review' : ' reviews') + ' on'));
+        score.appendChild(el('span', 'gmp', 'Google Maps'));
+        d.reviews.forEach(function (r) { list.appendChild(card(r)); });
+        score.hidden = false; list.hidden = false;
+      }).catch(function () {}); // the Google links stay on the page
+    }, { rootMargin: '400px' });
+    seen.observe(rv);
+  }
+
   // ── Conversion tracking: fire "Lead" once, on the thank-you page right after a real submission ──
   if (location.pathname === '/thank-you/') {
     var lead = null;

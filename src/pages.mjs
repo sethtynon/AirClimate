@@ -79,14 +79,16 @@ function specialsBlock() {
   </section>`;
 }
 
+// Live Google reviews: site.js fills this in from /api/reviews (netlify/functions/reviews.mjs).
+// If Google can't be reached, visitors still see the heading and the two Google links.
 function reviewsBlock() {
-  if (!B.reviews?.length) return '';
-  return `<section class="section section-cream">
+  const g = (path) => `https://search.google.com/local/${path}?placeid=${B.googlePlaceId}`;
+  return `<section class="section section-cream" id="reviews" data-reviews>
     <div class="wrap">
-      ${sectionHead({ eyebrow: 'Customer reviews', h: 'What our neighbors say', cls: 'center' })}
-      <ul class="reviews">${B.reviews.map((r) => `
-        <li class="review"><span class="review-stars" aria-label="5 stars">${icon('star', 'ico ico-sm').repeat(5)}</span><p>${esc(r.text)}</p><p class="review-by">${esc(r.name)}${r.city ? `, ${esc(r.city)}` : ''}</p></li>`).join('')}
-      </ul>
+      ${sectionHead({ h: 'What our customers say', cls: 'center' })}
+      <div class="rv-score" data-rv-score hidden></div>
+      <ul class="reviews" data-rv-list hidden></ul>
+      <div class="btn-row center"><a class="btn btn-primary" href="${g('reviews')}" target="_blank" rel="noopener">Read our Google reviews</a><a class="btn btn-outline" href="${g('writereview')}" target="_blank" rel="noopener">Write a review</a></div>
     </div>
   </section>`;
 }

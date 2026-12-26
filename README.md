@@ -24,7 +24,7 @@ Deploy on Netlify, Cloudflare Pages or Vercel — Build command: `node build.mjs
 |---|---|
 | **Prices** (calculator, /pricing/, service, city and FAQ pages) | `src/data/pricing.mjs` |
 | Photos (own job photos + stock) | `src/data/photos.mjs`, files in `src/static/img/work/` |
-| Phone, license, radius, domain, form endpoint, map, reviews, specials | `src/data/business.mjs` |
+| Phone, license, radius, domain, form endpoint, map, review links, specials | `src/data/business.mjs` |
 | Service pages | `src/data/services.mjs`, `src/data/services-extra.mjs` |
 | City pages (auto-filtered to the radius) | `src/data/cities.mjs` |
 | Ad landing pages + their quiz questions | `src/data/landing.mjs` |
@@ -65,7 +65,7 @@ conversion once per real submission.
 1. ~~`siteUrl`~~ set to https://callairclimate.com. Make it the primary domain in Netlify.
 2. ~~Form handler~~ done: leads go to **Netlify Forms**. In Netlify: Forms → *Enable form detection*, redeploy, then Site configuration → Notifications → Emails and webhooks → *Form submission notifications* → add the email address that should get leads.
 3. Replace the stand-in Unsplash photos in `src/data/photos.mjs` with real photos of your team, trucks and installs.
-4. Add real Google reviews to `reviews` in `business.mjs` (the reviews section stays hidden until you do).
+4. Live Google reviews: set `GOOGLE_PLACES_API_KEY` in Netlify → Environment variables (Google Cloud → Places API (New)) and redeploy. Without it the home page shows only the two Google links. Code: `netlify/functions/reviews.mjs`.
 5. Confirm the three `specials` cards, Comfort Plan details/pricing, and whether you offer after-hours service and financing.
 6. Keep `mapQuery` as the street address. A business-name search makes Google show other businesses on the map.
 7. Submit `sitemap.xml` in Google Search Console.

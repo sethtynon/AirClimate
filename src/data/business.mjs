@@ -39,9 +39,8 @@ export const business = {
   // Google map: search by street address only so it shows a single pin. Searching by business name
   // makes Google list other nearby businesses whenever it can't match the listing.
   mapQuery: '5922 Mitchler Ave, Stockton, CA 95207',
-  // Real customer reviews (copy from Google). The reviews section stays hidden until at least one is added.
-  // Example: { name: 'Maria G.', city: 'Lodi', text: 'Came out the same day…' }
-  reviews: [],
+  // Google Business Profile ID, used for the review links. The live feed is netlify/functions/reviews.mjs.
+  googlePlaceId: 'ChIJvSNkzg-k6WwRqmUT-Fos2qI',
   // Specials / promotions cards. EXAMPLES — confirm or edit before launch. Delete all to hide the section.
   specials: [
     { big: 'FREE', title: 'In-home estimate', text: 'On any new AC, furnace, heat pump or ductless system.' },
