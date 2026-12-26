@@ -5,3 +5,6 @@ temporary screenshots/
 node_modules/
 .DS_Store
 Thumbs.db
+
+# Original job photos (they carry GPS/location data; web copies live in src/static/img/work)
+Hvac photos-*/

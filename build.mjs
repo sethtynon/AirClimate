@@ -35,6 +35,7 @@ categories.forEach((c) => add(P.categoryPath(c), P.categoryPage(c, cities)));
 services.forEach((s) => add(`/services/${s.slug}/`, P.servicePage(s, cities)));
 add('/service-areas/', P.areasHub(cities));
 cities.forEach((c) => add(`/service-areas/${c.slug}/`, P.cityPage(c, cities)));
+add('/pricing/', P.pricingPage(cities));
 add('/about/', P.aboutPage(cities));
 add('/contact/', P.contactPage(cities));
 add('/comfort-plan/', P.planPage(cities));

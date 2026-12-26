@@ -33,7 +33,7 @@ export const extraServices = [
       { h: 'Repair vs. replace, in plain numbers', p: 'We’ll write down what the repair costs today, what else is likely to fail soon, and what a new system costs to buy and run. Then you decide — no pressure.' },
     ],
     faqs: [
-      { q: 'Can I replace just the outdoor unit?', a: 'Sometimes, but mismatched equipment usually loses efficiency and can void warranties. We’ll tell you when the indoor coil can stay and when it can’t.' },
+      { q: 'Can I replace just the outdoor unit?', a: 'We replace the outdoor unit and the indoor coil together, every time. A matched pair runs at its rated efficiency and keeps your warranty valid.' },
       { q: 'How long does an AC replacement take?', a: 'Most straight replacements are done in a single day.' },
       { q: 'Are there rebates on new systems?', a: 'Often, especially for high-efficiency heat pumps. We’ll check what your new system qualifies for.' },
     ],

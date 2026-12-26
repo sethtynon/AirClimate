@@ -22,6 +22,8 @@ Deploy on Netlify, Cloudflare Pages or Vercel — Build command: `node build.mjs
 
 | What | File |
 |---|---|
+| **Prices** (calculator, /pricing/, service, city and FAQ pages) | `src/data/pricing.mjs` |
+| Photos (own job photos + stock) | `src/data/photos.mjs`, files in `src/static/img/work/` |
 | Phone, license, radius, domain, form endpoint, map, reviews, specials | `src/data/business.mjs` |
 | Service pages | `src/data/services.mjs`, `src/data/services-extra.mjs` |
 | City pages (auto-filtered to the radius) | `src/data/cities.mjs` |

@@ -6,7 +6,12 @@ import {
 } from './layout.mjs';
 import { serviceBySlug } from './data/services.mjs';
 import { zoneCopy } from './data/cities.mjs';
-import { categoryPhoto } from './data/photos.mjs';
+import { categoryPhoto, gallery } from './data/photos.mjs';
+import {
+  calcSection, systemTable, overviewTable, systemFaq, withCostFaq, servicePriceBlock, serviceOffers, pricingFaqs, priceCatalogSchema,
+  systems, pricesUpdated,
+} from './pricing-blocks.mjs';
+import { servicePricing } from './data/pricing.mjs';
 
 // lower-case the first letter for mid-sentence use, but keep acronyms like "AC"
 const lc = (t) => (/^[A-Z][a-z]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t);
@@ -35,7 +40,7 @@ const whyItems = [
   { h: 'Priced before we start', p: 'You approve the price after diagnosis — before any work.', img: 'techHands' },
   { h: `Licensed, ${B.licenseLabel}`, p: 'Permits pulled on every install that needs one.', img: 'techAc' },
   { h: 'Local to Stockton', p: `Home base is right here, close to the neighborhoods we serve.`, img: 'house' },
-  { h: 'Clean, careful installs', p: 'Drop cloths down, old equipment hauled away.', img: 'condenser' },
+  { h: 'Clean, careful installs', p: 'Drop cloths down, old equipment hauled away.', img: 'condenser-blue' },
 ];
 function whyTiles() {
   return `<ul class="why-tiles">${whyItems.map((w) => `
@@ -43,6 +48,17 @@ function whyTiles() {
       <span class="arch"><img src="${photo(w.img, 520, 640)}" alt="" loading="lazy" width="520" height="640"><span class="tint" aria-hidden="true"></span></span>
       <span class="why-label"><b>${esc(w.h)}</b><small>${esc(w.p)}</small></span>
     </li>`).join('')}</ul>`;
+}
+
+function workGallery(from = 'paper') {
+  return `<section class="section section-${from}">
+    <div class="wrap">
+      ${sectionHead({ h: 'Some of our recent work', cls: 'center' })}
+      <ul class="work">${gallery.map((g, i) => `
+        <li><figure><span class="work-img"><img src="${photo(g.key, i ? 800 : 1600, i ? 560 : 1100)}" alt="${esc(g.cap)}" loading="lazy" width="800" height="560"><span class="tint" aria-hidden="true"></span></span><figcaption>${esc(g.cap)}</figcaption></figure></li>`).join('')}
+      </ul>
+    </div>
+  </section>`;
 }
 
 function specialsBlock() {
@@ -91,6 +107,7 @@ function areasSection(cities, { from = 'paper', limit = 16 } = {}) {
 }
 
 const homeFaqs = [
+  systemFaq('ac-furnace'),
   { q: 'What areas does Air Climate serve?', a: `We’re based in Stockton and serve homes and businesses across the area — including Lodi, Manteca, Tracy, Lathrop, Modesto, Galt, Elk Grove, Brentwood and the foothills out to Jackson and San Andreas.` },
   { q: 'Are you licensed?', a: `Yes. Air Climate Heating & Cooling is a licensed California contractor, license #${B.license}. You can verify any contractor license on the CSLB website.` },
   { q: 'Do you work on all brands?', a: 'Yes — Carrier, Trane, Lennox, Goodman, Rheem, Ruud, Bryant, American Standard, Daikin, Mitsubishi and most others.' },
@@ -124,9 +141,10 @@ ${header()}
         ${rule()}
         <p class="hero-lead">Heating and air conditioning repair, new systems and tune-ups for homes and businesses in Stockton, Lodi, Manteca, Tracy and nearby towns.</p>
         <div class="btn-row">${bookBtn()}<a class="hero-call" href="${B.phoneHref}"><span class="hero-call-ico">${icon('phone')}</span><span>Call ${B.phone}</span></a></div>
+        <p class="hero-price"><a class="text-link" href="#price-calculator">${icon('tag', 'ico ico-sm')}See what a new system costs</a></p>
       </div>
       <div class="hero-media">
-        <span class="hero-photo"><img src="${photo('techAc', 1000, 1100)}" alt="Technician servicing an outdoor air conditioning unit" width="1000" height="1100"><span class="tint" aria-hidden="true"></span></span>
+        <span class="hero-photo"><img src="${photo('package-roof', 1000, 1100)}" alt="New rooftop package unit installed on a home" fetchpriority="high" width="1000" height="1100"><span class="tint" aria-hidden="true"></span></span>
         <span class="hero-sticker" aria-hidden="true"><b>209</b><small>Stockton local</small></span>
       </div>
     </div>
@@ -141,6 +159,10 @@ ${header()}
     </div>
   </section>
   ${wave('navy', 'cream')}
+
+  ${calcSection({ from: 'cream' })}
+
+  ${workGallery('paper')}
 
   <section class="section section-cream">
     <div class="wrap about-split">
@@ -263,11 +285,12 @@ ${footer(cities)}`;
 export function servicePage(s, cities) {
   const cat = categories.find((c) => c.key === s.category);
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'Services', path: '/services/' }, ...(cat ? [{ name: cat.name, path: catLink(cat) }] : []), { name: s.name, path: svcLink(s) }];
+  const faqs = withCostFaq(s);
   const related = s.related.map((r) => serviceBySlug[r]).filter(Boolean);
   const schema = [
     { '@context': 'https://schema.org', '@type': 'Service', name: s.name, serviceType: s.name, description: s.metaDesc,
-      provider: { '@id': url('/#business') }, areaServed: cities.map((c) => ({ '@type': 'City', name: `${c.name}, CA` })), url: url(svcLink(s)) },
-    businessSchema([]), breadcrumbSchema(crumbs), faqSchema(s.faqs),
+      provider: { '@id': url('/#business') }, areaServed: cities.map((c) => ({ '@type': 'City', name: `${c.name}, CA` })), url: url(svcLink(s)), offers: serviceOffers(s) },
+    businessSchema([]), breadcrumbSchema(crumbs), faqSchema(faqs),
   ];
   return `${head({ title: s.metaTitle, description: s.metaDesc, path: svcLink(s), schema })}
 ${body()}
@@ -284,8 +307,9 @@ ${header(s.category)}
           <h2>${esc(s.includesTitle)}</h2>
           <ul class="checks">${s.includes.map((x) => `<li>${icon('check', 'ico ico-sm')}${esc(x)}</li>`).join('')}</ul>
         </div>
+        ${servicePriceBlock(s)}
         <h2>Questions about ${esc(lc(s.name))}</h2>
-        ${faqList(s.faqs)}
+        ${faqList(faqs)}
       </article>
       <aside class="side" id="request">
         ${leadForm({ title: `Schedule ${lc(s.name)}`, interest: guessInterest(s) })}
@@ -293,6 +317,7 @@ ${header(s.category)}
       </aside>
     </div>
   </section>
+  ${servicePricing[s.slug] ? calcSection({ system: servicePricing[s.slug], from: 'paper', h: 'Price it out for your home' }) : ''}
   ${related.length ? `<section class="section section-paper">
     <div class="wrap">
       ${sectionHead({ eyebrow: 'Related services', h: 'You might also need', cls: 'center' })}
@@ -360,6 +385,7 @@ export function cityPage(c, cities) {
     .map((x) => ({ ...x, d: Math.hypot((x.lat - c.lat) * 69, (x.lng - c.lng) * 54.6) }))
     .sort((a, b) => a.d - b.d).slice(0, 8);
   const faqs = [
+    systemFaq('ac-furnace', c.name), systemFaq('heat-pump', c.name),
     { q: `Do you offer HVAC service in ${c.name}?`, a: `Yes. ${c.home ? `${c.name} is our home base` : `${c.name} is about ${c.distance} miles from our Stockton base`}, right in our service area. Call ${B.phone} to schedule.` },
     { q: `Do you install new AC and heating systems in ${c.name}?`, a: `Yes. We provide free in-home estimates for new air conditioners, furnaces, heat pumps and ductless systems in ${c.name} and handle the permit with ${c.home ? 'the city' : 'the local building department'}.` },
     { q: `What HVAC brands do you service in ${c.name}?`, a: 'All major brands, including Carrier, Trane, Lennox, Goodman, Rheem, Bryant, Daikin and Mitsubishi.' },
@@ -391,6 +417,9 @@ ${header('about')}
           <li>${icon('check', 'ico ico-sm')}Residential, commercial and new construction HVAC</li>
           <li>${icon('check', 'ico ico-sm')}Repairs on all major brands</li>
         </ul>
+        <h2>Heating and air prices in ${esc(c.name)}</h2>
+        ${overviewTable(`${c.name}, CA`)}
+        <p class="ptable-note"><a href="/pricing/#price-calculator">Price it out for your home</a></p>
         <h2>${esc(c.name)} HVAC questions</h2>
         ${faqList(faqs)}
       </article>
@@ -451,8 +480,9 @@ ${header('about')}
       ${whyTiles()}
     </div>
   </section>
+  ${workGallery('cream')}
 </main>
-${ctaBand({ from: 'paper' })}
+${ctaBand({ from: 'cream' })}
 ${footer(cities)}`;
 }
 
@@ -467,7 +497,7 @@ export function contactPage(cities) {
 ${body()}
 ${header('about')}
 <main id="main">
-  ${subhero({ crumbs, h1: 'Book service', lead: 'Answer a few quick questions and we’ll call you back to confirm a time. Or call — it’s the fastest way to reach us.', img: photo('condenser', 1600, 700), eyebrow: 'Contact', actions: false })}
+  ${subhero({ crumbs, h1: 'Book service', lead: 'Answer a few quick questions and we’ll call you back to confirm a time. Or call — it’s the fastest way to reach us.', img: photo('condenser-blue', 1600, 700), eyebrow: 'Contact', actions: false })}
   <section class="section section-cream">
     <div class="wrap contact-grid">
       <div class="contact-quiz">${quiz({ steps: generalSteps, title: 'Book online', interest: 'Website booking' })}</div>
@@ -530,11 +560,40 @@ ${ctaBand({ from: 'cream' })}
 ${footer(cities)}`;
 }
 
+// ═════════════ PRICING ═════════════
+export function pricingPage(cities) {
+  const crumbs = [{ name: 'Home', path: '/' }, { name: 'Pricing', path: '/pricing/' }];
+  return `${head({
+    title: 'HVAC Prices in Stockton CA | AC, Furnace & Heat Pump Cost | Air Climate',
+    description: 'Estimated prices for a new AC, furnace, heat pump or packaged system in Stockton, CA. Good, better and best options by size, plus an instant calculator.',
+    path: '/pricing/', schema: [businessSchema([]), priceCatalogSchema(), breadcrumbSchema(crumbs), faqSchema(pricingFaqs)],
+  })}
+${body()}
+${header('pricing')}
+<main id="main">
+  ${subhero({ crumbs, h1: 'Heating and air prices in Stockton', lead: 'See estimated prices for a new system before you call.', img: photo('package-roof-wide', 1600, 700), actions: false })}
+  ${calcSection({ from: 'cream', h: 'Price out your new system', p: 'Pick what you have and the price updates as you go.', more: false })}
+  <section class="section section-paper">
+    <div class="wrap narrow prose">
+      <h2>How much does a new HVAC system cost in Stockton?</h2>
+      ${overviewTable()}
+      <p class="ptable-note">Updated ${pricesUpdated}.</p>
+      <h2>Prices by size</h2>
+      <div class="psizes">${systems.map((s, i) => `<details${i ? '' : ' open'}><summary><span>${esc(s.name)}</span>${icon('chevron', 'ico ico-sm')}</summary>${systemTable(s)}</details>`).join('')}</div>
+      <h2>Pricing questions</h2>
+      ${faqList(pricingFaqs)}
+    </div>
+  </section>
+</main>
+${ctaBand({ h: 'Ready for a final price?', p: 'We’ll come out, look over the project and confirm your price, size and equipment. In-home estimates on new systems are free.', from: 'paper' })}
+${footer(cities)}`;
+}
+
 // ═════════════ FAQ ═════════════
 export function faqPage(cities) {
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'FAQs', path: '/faq/' }];
   const all = [...homeFaqs];
-  services.forEach((s) => s.faqs.forEach((f) => { if (!all.find((x) => x.q === f.q)) all.push(f); }));
+  services.forEach((s) => withCostFaq(s).forEach((f) => { if (!all.find((x) => x.q === f.q)) all.push(f); }));
   return `${head({
     title: 'HVAC Questions & Answers | Air Climate Heating & Cooling',
     description: 'Answers to common heating and air conditioning questions from Stockton-area homeowners: repair vs. replace, tune-ups, heat pumps, ductwork and more.',

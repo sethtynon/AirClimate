@@ -87,8 +87,55 @@
       var bad = null;
       form.querySelectorAll('input[required], select[required]').forEach(function (f) { if (!checkField(f) && !bad) bad = f; });
       if (bad) { if (err) { err.textContent = 'Please add your ' + labelOf(bad) + ' so we can reach you.'; err.hidden = false; } bad.focus(); return; }
-      send(form, form.querySelector('button[type="submit"]'), 'Request service');
+      send(form, form.querySelector('button[type="submit"]'), form.getAttribute('data-label') || 'Request service');
     });
+  });
+
+  // ── Price calculator: updates the price as people tap ──
+  document.querySelectorAll('[data-price-calc]').forEach(function (calc) {
+    var d = JSON.parse(calc.querySelector('[data-pc-data]').textContent);
+    var $ = function (s) { return calc.querySelector(s); };
+    var range = $('[data-pc="size"]');
+    var levels = Array.prototype.slice.call(calc.querySelectorAll('[data-pc-level]'));
+    var value = function (g) { return $('[data-pc="' + g + '"]:checked').value; };
+    var last = null;
+    function update() {
+      var key = value('system');
+      var s = d.systems.filter(function (o) { return o.key === key; })[0];
+      if (last && s !== last && s.sizes.length !== last.sizes.length) { range.max = s.sizes.length - 1; range.value = s.def; }
+      if (s !== last) {
+        if (+value('level') >= s.levels.length) levels[s.levels.length - 1].querySelector('input').checked = true;
+        levels.forEach(function (el, i) {
+          var l = s.levels[i];
+          el.hidden = !l;
+          if (l) { el.querySelector('b').textContent = l.name; el.querySelector('small').textContent = l.hint; }
+        });
+        $('[data-pc-disc]').innerHTML = '';
+        s.disc.forEach(function (x) { var p = document.createElement('p'); p.textContent = x; $('[data-pc-disc]').appendChild(p); });
+        $('[data-pc-disc-field]').value = s.disc.join(' ');
+        last = s;
+      }
+      var i = +range.value, size = s.sizes[i], lvl = s.levels[+value('level')];
+      var bumped = !s.prices[i]; // packaged systems have no 1.5 ton: show the 2 ton price
+      if (bumped) i += 1;
+      var price = '$' + s.prices[i][+value('level')].toLocaleString('en-US');
+      var what = s.name + ', ' + s.sizes[i].label + ', ' + lvl.name + (lvl.hint ? ' (' + lvl.hint + ')' : '');
+      range.style.setProperty('--p', (range.value / range.max * 100) + '%');
+      range.setAttribute('aria-valuetext', size.label + ', ' + size.home);
+      $('[data-pc-size]').textContent = size.label;
+      $('[data-pc-home]').textContent = size.home;
+      $('[data-pc-price]').textContent = $('[data-pc-mini]').textContent = price;
+      $('[data-pc-what]').textContent = what;
+      $('[data-pc-note]').hidden = !bumped;
+      $('[data-pc-interest]').value = 'Estimated price ' + price + ': ' + what + (bumped ? ' [picked 1.5 ton, confirm size]' : '');
+    }
+    calc.addEventListener('input', function (e) { if (e.target.hasAttribute('data-pc')) update(); });
+    var open = $('[data-pc-open]'), lead = $('.pc-lead');
+    open.addEventListener('click', function () {
+      lead.hidden = false; open.hidden = true; open.setAttribute('aria-expanded', 'true');
+      lead.querySelector('input[name="name"]').focus();
+    });
+    update();
   });
 
   // ── Quiz funnels: one question at a time, auto-advance on tap ──

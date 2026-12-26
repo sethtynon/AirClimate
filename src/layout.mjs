@@ -65,6 +65,8 @@ export function header(active = '') {
           <ul class="drop">${items.map(([href, text]) => `<li><a href="${href}">${esc(text)}</a></li>`).join('')}</ul>
         </li>`;
   const svcDrops = navCats.map((c) => drop(c.name, c.key, c.items.map((s) => [svcLink(s), s.name]))).join('');
+  const priceLink = `
+        <li class="nav-plain${is('pricing')}"><a class="drop-btn" href="/pricing/">Pricing</a></li>`;
   const aboutDrop = drop('About', 'about', [
     ['/about/', 'About us'], ['/service-areas/', 'Service areas'], ['/comfort-plan/', 'Comfort Plan'],
     ['/services/', 'All services'], ['/services/emergency-hvac/', 'Urgent service'], ['/faq/', 'FAQs'], ['/contact/', 'Contact'],
@@ -75,6 +77,7 @@ export function header(active = '') {
   <div class="wrap topbar-in">
     <p class="topbar-promo">${icon('tag', 'ico ico-xs')}<span>Free in-home estimates on new systems</span></p>
     <ul class="topbar-links">
+      <li><a href="/pricing/">${icon('tag', 'ico ico-xs')}Prices</a></li>
       <li><a href="/comfort-plan/">${icon('shield', 'ico ico-xs')}Comfort Plan</a></li>
       <li><a href="/service-areas/">${icon('pin', 'ico ico-xs')}Service Areas</a></li>
       <li class="topbar-lic">${B.licenseLabel}</li>
@@ -100,7 +103,7 @@ export function header(active = '') {
   </div>
   <nav id="site-nav" class="site-nav" aria-label="Main">
     <div class="wrap">
-      <ul class="nav-list">${svcDrops}${aboutDrop}
+      <ul class="nav-list">${svcDrops}${priceLink}${aboutDrop}
       </ul>
     </div>
   </nav>
@@ -151,8 +154,8 @@ export function ctaBand({ h = 'Need heating or air conditioning help?', p = `Cal
 
 // Netlify Forms: each form name is registered at deploy time from the HTML below.
 // Submissions show up in Netlify → Forms and are emailed via Netlify's form notifications.
-const netlifyAttrs = (name) => `name="${name}" action="/thank-you/" method="post" data-netlify="true" netlify-honeypot="company_website"${B.formEndpoint ? ` data-endpoint="${esc(B.formEndpoint)}"` : ''}`;
-const netlifyHidden = (name) => `<input type="hidden" name="form-name" value="${name}"><input type="hidden" name="subject" value="New website lead" data-subject>`;
+export const netlifyAttrs = (name) => `name="${name}" action="/thank-you/" method="post" data-netlify="true" netlify-honeypot="company_website"${B.formEndpoint ? ` data-endpoint="${esc(B.formEndpoint)}"` : ''}`;
+export const netlifyHidden = (name) => `<input type="hidden" name="form-name" value="${name}"><input type="hidden" name="subject" value="New website lead" data-subject>`;
 
 // ───────────── LEAD FORM (simple) ─────────────
 let formCount = 0;
@@ -331,7 +334,7 @@ export function footer(cities = [], { quoteTab = true } = {}) {
     <div class="footer-cols">
       ${navCats.filter((c) => ['cooling', 'heating', 'heatpump'].includes(c.key)).map(col).join('')}
       <div><p class="footer-h">Company</p><ul>
-        <li><a href="/about/">About us</a></li><li><a href="/service-areas/">Service areas</a></li><li><a href="/comfort-plan/">Comfort Plan</a></li>
+        <li><a href="/about/">About us</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/service-areas/">Service areas</a></li><li><a href="/comfort-plan/">Comfort Plan</a></li>
         <li><a href="/services/">All services</a></li><li><a href="/faq/">FAQs</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
     </div>
   </div>
