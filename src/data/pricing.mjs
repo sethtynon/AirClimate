@@ -24,9 +24,9 @@ export const systems = [
     levels: lv(GBB, ['15.2 SEER', '16 SEER', '17 SEER variable-speed inverter']),
     prices: [[7700, 8350, 9900], [8100, 8800, 10500], [8500, 9250, 11100], [8900, 9700, 11700], [9300, 10150, 12300], [9700, 10700, 13000], [10700, 11800, 14300]] },
   { key: 'package-hp', name: 'Packaged heat pump', full: 'new packaged heat pump', hint: 'All-electric, one outdoor box', icon: 'house', packaged: true, sizes: tonSizes, def: 3,
-    levels: lv(SP), prices: [null, [13400, 14600], [14000, 15250], [14600, 15900], [15200, 16550], [15800, 17200], [17000, 18500]] },
+    levels: lv(SP), prices: [null, [16400, 17600], [17000, 18250], [17600, 18900], [18200, 19550], [18800, 20200], [20000, 21500]] },
   { key: 'package-gas', name: 'Packaged gas system', full: 'new packaged gas system', hint: 'Gas heat and AC, one outdoor box', icon: 'building', packaged: true, sizes: tonSizes, def: 3,
-    levels: lv(SP), prices: [null, [10900, 11900], [11400, 12450], [11900, 13000], [12400, 13550], [12900, 14100], [13900, 15200]] },
+    levels: lv(SP), prices: [null, [13900, 14900], [14400, 15450], [14900, 16000], [15400, 16550], [15900, 17100], [16900, 18200]] },
   { key: 'furnace', name: 'Furnace only', full: 'new 80% gas furnace', hint: '80% gas furnace', icon: 'flame', sizes: btuSizes, def: 1,
     levels: lv(SP), prices: [[5784, 6200], [6084, 6500], [6384, 6800]] },
 ];
