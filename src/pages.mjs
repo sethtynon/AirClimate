@@ -63,7 +63,7 @@ function workGallery(from = 'paper') {
 
 function specialsBlock() {
   if (!B.specials?.length) return '';
-  return `<section class="section section-paper">
+  return `<section class="section section-cream">
     <div class="wrap">
       ${sectionHead({ eyebrow: 'Specials & promotions', h: 'Ways to save on heating & air', cls: 'center' })}
       <ul class="coupons">${B.specials.map((s) => `
@@ -80,15 +80,15 @@ function specialsBlock() {
 }
 
 // Live Google reviews: site.js fills this in from /api/reviews (netlify/functions/reviews.mjs).
-// If Google can't be reached, visitors still see the heading and the two Google links.
-function reviewsBlock() {
-  const g = (path) => `https://search.google.com/local/${path}?placeid=${B.googlePlaceId}`;
-  return `<section class="section section-cream" id="reviews" data-reviews>
+// The Google link only appears if the feed can't be reached.
+function reviewsBlock(from = 'cream') {
+  return `<section class="section section-${from}" id="reviews" data-reviews>
     <div class="wrap">
       ${sectionHead({ h: 'What our customers say', cls: 'center' })}
       <div class="rv-score" data-rv-score hidden></div>
       <ul class="reviews" data-rv-list hidden></ul>
-      <div class="btn-row center"><a class="btn btn-primary" href="${g('reviews')}" target="_blank" rel="noopener">Read our Google reviews</a><a class="btn btn-outline" href="${g('writereview')}" target="_blank" rel="noopener">Write a review</a></div>
+      <div class="btn-row center" data-rv-more hidden><button class="btn btn-outline" type="button">Show more reviews</button></div>
+      <div class="btn-row center" data-rv-fallback><a class="btn btn-primary" href="https://search.google.com/local/reviews?placeid=${B.googlePlaceId}" target="_blank" rel="noopener">Read our Google reviews</a></div>
     </div>
   </section>`;
 }
@@ -156,17 +156,19 @@ ${header()}
   <section class="section section-navy">
     <div class="wrap">
       ${sectionHead({ eyebrow: 'Our services', h: 'Heating & air services in Stockton, CA', p: 'We repair, replace and maintain air conditioners, furnaces, heat pumps and ductwork, and we install complete systems in new homes and commercial buildings.', cls: 'center on-dark' })}
-      <div class="svc-cards">${catCards}</div>
-      <div class="btn-row center">${bookBtn('Book Now')}<a class="btn btn-outline-light" href="/services/">All ${services.length} services</a></div>
+      <div class="svc-cards phone-4">${catCards}</div>
+      <div class="btn-row center">${bookBtn('Book Now')}<a class="btn btn-outline-light" href="/services/">View all services</a></div>
     </div>
   </section>
   ${wave('navy', 'cream')}
 
-  ${calcSection({ from: 'cream' })}
+  ${reviewsBlock('cream')}
 
-  ${workGallery('paper')}
+  ${calcSection({ from: 'paper' })}
 
-  <section class="section section-cream">
+  ${workGallery('cream')}
+
+  <section class="section section-paper">
     <div class="wrap about-split">
       <div class="about-photo">
         <span class="framed"><img src="${photo('techHands', 900, 1000)}" alt="Technician checking refrigerant pressures on an AC unit" loading="lazy" width="900" height="1000"><span class="tint" aria-hidden="true"></span></span>
@@ -180,16 +182,14 @@ ${header()}
     </div>
   </section>
 
-  <section class="section section-paper">
+  <section class="section section-cream">
     <div class="wrap">
       ${sectionHead({ eyebrow: 'Why Air Climate', h: 'Why Stockton calls us', cls: 'center' })}
       ${whyTiles()}
     </div>
   </section>
 
-  ${reviewsBlock()}
-
-  <section class="section section-cream plan-sec">
+  <section class="section section-paper plan-sec">
     <div class="wrap plan-split">
       <div class="plan-card">
         <p class="plan-script">The Comfort Plan</p>
@@ -211,9 +211,9 @@ ${header()}
 
   ${specialsBlock()}
 
-  ${areasSection(cities, { from: 'cream' })}
+  ${areasSection(cities, { from: 'paper' })}
 
-  <section class="section section-paper">
+  <section class="section section-cream">
     <div class="wrap narrow">
       ${sectionHead({ eyebrow: 'FAQs', h: 'Common questions', cls: 'center' })}
       ${faqList(homeFaqs)}
@@ -221,7 +221,7 @@ ${header()}
     </div>
   </section>
 </main>
-${ctaBand({ from: 'paper' })}
+${ctaBand({ from: 'cream' })}
 ${footer(cities)}`;
 }
 
@@ -440,7 +440,7 @@ ${header('about')}
   <section class="section section-paper">
     <div class="wrap">
       ${sectionHead({ eyebrow: `Services in ${c.name}`, h: `HVAC services in ${c.name}`, cls: 'center' })}
-      <div class="svc-cards svc-cards-4">${featured.map((s) => serviceCard(s)).join('')}</div>
+      <div class="svc-cards svc-cards-4 phone-4">${featured.map((s) => serviceCard(s)).join('')}</div>
       <p class="center more-link"><a class="text-link" href="/services/">See every service ${icon('arrow', 'ico ico-xs')}</a></p>
     </div>
   </section>

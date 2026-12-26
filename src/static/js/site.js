@@ -197,6 +197,7 @@
   // ── Live Google reviews: fetched only when the visitor scrolls near them ──
   var rv = document.querySelector('[data-reviews]');
   if (rv && window.fetch && 'IntersectionObserver' in window) {
+    var fallback = rv.querySelector('[data-rv-fallback]'); fallback.hidden = true;
     var STAR = '<svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>';
     var el = function (tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
     var web = function (u) { return /^https:\/\//.test(u || ''); };
@@ -225,15 +226,20 @@
       if (!en.some(function (x) { return x.isIntersecting; })) return;
       seen.disconnect();
       fetch('/api/reviews').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
-        if (!d.reviews || !d.reviews.length) return;
+        if (!d.reviews || !d.reviews.length) throw 0;
         var score = rv.querySelector('[data-rv-score]'), list = rv.querySelector('[data-rv-list]');
         score.appendChild(el('b', '', Number(d.rating).toFixed(1))); score.appendChild(stars(d.rating));
-        var cnt = el('span', 'rv-count', d.count + (d.count === 1 ? ' review' : ' reviews') + ' on ');
-        cnt.appendChild(el('span', 'gmp', 'Google Maps')); score.appendChild(cnt);
+        var on = el('span', 'rv-count', (d.rating >= 4.95 ? '5-star rated' : 'Rated') + ' on ');
+        on.appendChild(el('span', 'gmp', 'Google Maps')); score.appendChild(on);
         d.reviews.forEach(function (r) { list.appendChild(card(r)); });
         score.hidden = false; list.hidden = false;
-      }).catch(function () {}); // the Google links stay on the page
-    }, { rootMargin: '400px' });
+        var more = rv.querySelector('[data-rv-more]');
+        if (d.reviews.length > 3) { // phones show three, then a button (see .rv-short in site.css)
+          list.classList.add('rv-short'); more.hidden = false;
+          more.firstChild.addEventListener('click', function () { list.classList.remove('rv-short'); more.hidden = true; var a = list.children[3].querySelector('a, button'); if (a) a.focus({ preventScroll: true }); });
+        }
+      }).catch(function () { fallback.hidden = false; });
+    }, { rootMargin: '600px' });
     seen.observe(rv);
   }
 

@@ -313,7 +313,7 @@ export function mapFrame(q = B.mapQuery, zoom = 9, title = `Map of the Air Clima
   return `<div class="map-frame"><iframe src="${mapEmbed(q, zoom)}" title="${esc(title)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>`;
 }
 export function cityPills(cities, limit = cities.length) {
-  return `<ul class="city-pills">${cities.slice(0, limit).map((c) => `<li><a href="${cityLink(c)}">${icon('pin', 'ico ico-sm')}<span>${esc(c.name)}, CA</span></a></li>`).join('')}</ul>`;
+  return `<ul class="city-pills phone-4">${cities.slice(0, limit).map((c) => `<li><a href="${cityLink(c)}">${icon('pin', 'ico ico-sm')}<span>${esc(c.name)}, CA</span></a></li>`).join('')}</ul>`;
 }
 
 // ───────────── BUSINESS SCHEMA ─────────────
