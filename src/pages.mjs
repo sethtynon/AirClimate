@@ -2,7 +2,7 @@
 import {
   head, header, footer, wave, rule, sectionHead, callBtn, bookBtn, serviceCard, ctaBand, leadForm, quiz, generalSteps,
   faqList, faqSchema, breadcrumbs, breadcrumbSchema, mapFrame, cityPills, businessSchema, priceSheetForm,
-  esc, url, svcLink, cityLink, svcPhoto, B, icon, categories, services, photo, hoursList,
+  esc, url, asset, svcLink, cityLink, svcPhoto, B, icon, categories, services, photo, hoursList,
 } from './layout.mjs';
 import { serviceBySlug } from './data/services.mjs';
 import { zoneCopy } from './data/cities.mjs';
@@ -783,7 +783,7 @@ ${body('page-lp')}
     <p><a href="${B.phoneHref}">${B.phone}</a> <a href="/privacy/">Privacy</a></p>
   </div>
 </footer>
-<script src="/assets/js/site.js" defer></script>
+<script src="${asset('js/site.js')}" defer></script>
 </body>
 </html>`;
 }

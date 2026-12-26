@@ -1,8 +1,13 @@
 // Shared layout: <head>, header, footer, and reusable blocks.
+import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import { business as B } from './data/business.mjs';
 import { categories, services } from './data/services.mjs';
 import { photo, servicePhotoKey } from './data/photos.mjs';
 import { icon } from './icons.mjs';
+
+// Adds a fingerprint to CSS/JS links so browsers load the new file as soon as it changes (files are cached for a day).
+export const asset = (p) => `/assets/${p}?v=${createHash('sha256').update(fs.readFileSync(new URL(`./static/${p}`, import.meta.url), 'utf8').replace(/\r\n/g, '\n')).digest('hex').slice(0, 10)}`;
 
 export const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export const url = (path) => B.siteUrl.replace(/\/$/, '') + path;
@@ -39,7 +44,7 @@ ${B.googleSiteVerification ? `<meta name="google-site-verification" content="${e
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Rubik:wght@600;700;800&family=Yellowtail&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="${asset('css/site.css')}">
 ${ld}
 ${trackingTags()}
 </head>`;
@@ -375,7 +380,7 @@ export function footer(cities = [], { quoteTab = true } = {}) {
   </div>
 </footer>
 ${quoteTab ? `<a class="quote-tab" href="/contact/">${icon('calendar', 'ico ico-sm')}<span>Get a Quote</span></a>` : ''}
-<script src="/assets/js/site.js" defer></script>
+<script src="${asset('js/site.js')}" defer></script>
 </body>
 </html>`;
 }
