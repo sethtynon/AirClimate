@@ -271,15 +271,18 @@ p { margin: 0 0 1em; }
 .review-stars { display: flex; gap: 2px; color: var(--orange); margin-bottom: var(--s3); }
 .review-stars .ico { fill: currentColor; }
 .review-stars .off { color: var(--line); }
-.reviews { grid-template-columns: repeat(6, 1fr); }
 .reviews[hidden], .rv-score[hidden] { display: none; }
-.review { grid-column: span 2; }
-.review:nth-last-child(2):nth-child(3n + 1), .review:nth-last-child(1):nth-child(3n + 2) { grid-column: span 3; }
+@media (min-width: 1001px) {
+  .reviews { grid-template-columns: repeat(6, 1fr); }
+  .review { grid-column: span 2; }
+  .review:nth-last-child(2):nth-child(3n + 1), .review:nth-last-child(1):nth-child(3n + 2) { grid-column: span 3; }
+}
 .reviews + .btn-row { margin-top: var(--s6); }
 .rv-score { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 12px; margin-bottom: var(--s6); }
 .rv-score b { font-family: var(--f-display); font-weight: 800; font-size: 40px; line-height: 1; letter-spacing: -.03em; }
 .rv-score .review-stars { margin: 0; }
-.gmp { font: 400 16px Roboto, sans-serif; letter-spacing: normal; white-space: nowrap; color: #5e5e5e; margin-left: -6px; }
+.gmp { font: 400 16px Roboto, sans-serif; letter-spacing: normal; white-space: nowrap; color: #5e5e5e; }
+.rv-count { white-space: nowrap; }
 .rv-by { display: flex; align-items: center; gap: var(--s3); margin-bottom: var(--s3); }
 .rv-by img { width: 44px; height: 44px; border-radius: 50%; }
 .rv-name { display: block; font-weight: 700; color: var(--navy); text-decoration: none; }
@@ -292,7 +295,6 @@ a.rv-name:active { color: var(--brick); }
 .rv-more:hover { text-decoration: underline; }
 .rv-more:active { color: var(--navy); }
 .rv-name:focus-visible, .rv-more:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; border-radius: 4px; }
-@media (max-width: 1000px) { .review:nth-child(n) { grid-column: auto; } }
 
 /* ───────── Comfort Plan ───────── */
 .plan-split { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(32px, 6vw, 88px); align-items: center; }

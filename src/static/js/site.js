@@ -228,8 +228,8 @@
         if (!d.reviews || !d.reviews.length) return;
         var score = rv.querySelector('[data-rv-score]'), list = rv.querySelector('[data-rv-list]');
         score.appendChild(el('b', '', Number(d.rating).toFixed(1))); score.appendChild(stars(d.rating));
-        score.appendChild(el('span', '', d.count + (d.count === 1 ? ' review' : ' reviews') + ' on'));
-        score.appendChild(el('span', 'gmp', 'Google Maps'));
+        var cnt = el('span', 'rv-count', d.count + (d.count === 1 ? ' review' : ' reviews') + ' on ');
+        cnt.appendChild(el('span', 'gmp', 'Google Maps')); score.appendChild(cnt);
         d.reviews.forEach(function (r) { list.appendChild(card(r)); });
         score.hidden = false; list.hidden = false;
       }).catch(function () {}); // the Google links stay on the page
