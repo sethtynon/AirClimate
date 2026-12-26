@@ -70,7 +70,7 @@ export const extraServices = [
       { q: 'When should I schedule an AC tune-up?', a: 'March through May is ideal — before the heat and before the busy season.' },
       { q: 'Is a tune-up part of the Comfort Plan?', a: 'Yes. Comfort Plan members get a spring AC tune-up and a fall heating tune-up every year.' },
     ],
-    related: ['ac-maintenance', 'ac-repair', 'heating-maintenance', 'duct-cleaning'],
+    related: ['ac-maintenance', 'ac-repair', 'heating-maintenance', 'duct-sealing'],
   },
   {
     slug: 'whole-house-fans', category: 'cooling', icon: 'fan',
@@ -494,7 +494,7 @@ export const extraServices = [
     faqs: [
       { q: 'Repair or replace my ducts?', a: 'If damage is limited to a few runs, repair. If the ducts are original, brittle or widely damaged, replacement is usually the better value.' },
     ],
-    related: ['duct-replacement', 'duct-sealing', 'ductwork', 'duct-cleaning'],
+    related: ['duct-replacement', 'duct-sealing', 'ductwork', 'indoor-air-quality'],
   },
   {
     slug: 'duct-replacement', category: 'air', icon: 'duct',
@@ -550,12 +550,12 @@ export const extraServices = [
       'Before-and-after leakage testing when needed',
     ],
     sections: [
-      { h: 'Seal before you clean', p: 'Cleaning ducts that leak is a short-term fix — the dust comes right back. Sealing the returns is what keeps them clean.' },
+      { h: 'Less dust in the house', p: 'Leaky return ducts pull attic dust into your system and blow it into your rooms. Sealing the returns stops it at the source.' },
     ],
     faqs: [
       { q: 'Is duct tape good for sealing ducts?', a: 'Not standard cloth duct tape — it dries out and falls off. We use mastic or UL-listed foil tape.' },
     ],
-    related: ['duct-repair', 'duct-cleaning', 'ductwork', 'indoor-air-quality'],
+    related: ['duct-repair', 'duct-replacement', 'ductwork', 'indoor-air-quality'],
   },
   {
     slug: 'air-purification', category: 'air', icon: 'leaf',
@@ -586,7 +586,7 @@ export const extraServices = [
     faqs: [
       { q: 'Will a better filter hurt my system?', a: 'A thick 1-inch high-MERV filter can restrict airflow. A properly sized media cabinet filters better without that problem.' },
     ],
-    related: ['indoor-air-quality', 'duct-cleaning', 'ventilation', 'duct-sealing'],
+    related: ['indoor-air-quality', 'ductwork', 'ventilation', 'duct-sealing'],
   },
 
   // ───────────── COMMERCIAL ─────────────

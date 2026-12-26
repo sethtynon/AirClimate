@@ -122,7 +122,7 @@ export const services = [
       { q: 'When is the best time for an AC tune-up?', a: 'March through May, before the first heat wave. You’ll get easier scheduling and catch problems before you depend on the system every day.' },
       { q: 'Is there a maintenance plan?', a: 'Yes. Our Comfort Plan covers a spring AC tune-up and a fall furnace tune-up each year, plus priority scheduling and member savings on repairs.' },
     ],
-    related: ['heating-maintenance', 'ac-repair', 'indoor-air-quality', 'duct-cleaning'],
+    related: ['heating-maintenance', 'ac-repair', 'indoor-air-quality', 'duct-sealing'],
   },
 
   // ───────────── HEATING ─────────────
@@ -327,38 +327,7 @@ export const services = [
       { q: 'How do I know if my ducts need replacing?', a: 'Age (20+ years), visible damage, poor airflow and uneven temperatures are the usual signs. We can inspect the system and show you photos of what we find.' },
       { q: 'Can you replace ducts when I get a new system?', a: 'Yes, and it’s often the best time to do it since the system is already apart.' },
     ],
-    related: ['duct-cleaning', 'zoning-systems', 'ac-installation', 'indoor-air-quality'],
-  },
-  {
-    slug: 'duct-cleaning', category: 'air', icon: 'duct',
-    name: 'Duct cleaning',
-    h1: 'Air duct cleaning in Stockton',
-    metaTitle: 'Air Duct Cleaning Stockton CA | Air Climate Heating & Cooling',
-    metaDesc: 'Air duct cleaning for homes in Stockton, Lodi, Manteca, Tracy and the surrounding area. Less dust, cleaner air and a system that breathes easier.',
-    lead: 'Sealing stops conditioned air from leaking into the attic. Cleaning clears out years of dust and debris. Together they help your system breathe and your house stay cleaner.',
-    signsTitle: 'Consider duct cleaning or sealing if',
-    signs: [
-      'Visible dust blowing from vents',
-      'Recent remodel or construction dust',
-      'Pets, allergies or asthma in the home',
-      'Evidence of pests in the ductwork',
-      'Rooms that don’t get enough air',
-    ],
-    includesTitle: 'What we do',
-    includes: [
-      'Duct leakage inspection',
-      'Sealing joints and connections with mastic or approved tape',
-      'Cleaning of supply and return ducts',
-      'Register and grille cleaning',
-      'Recommendations on filters and air quality upgrades',
-    ],
-    sections: [
-      { h: 'Sealing first, then cleaning', p: 'Leaky return ducts can pull attic dust straight into your system. Sealing those leaks is what keeps ducts clean after they’ve been cleaned.' },
-    ],
-    faqs: [
-      { q: 'How often should ducts be cleaned?', a: 'For most homes, every few years — sooner after construction, with pets, or if anyone in the home has allergies.' },
-    ],
-    related: ['ductwork', 'indoor-air-quality', 'ac-maintenance', 'ventilation'],
+    related: ['duct-sealing', 'zoning-systems', 'ac-installation', 'indoor-air-quality'],
   },
   {
     slug: 'indoor-air-quality', category: 'air', icon: 'leaf',
@@ -389,7 +358,7 @@ export const services = [
     faqs: [
       { q: 'Will a better filter hurt my system?', a: 'A thick, high-MERV filter in the wrong slot can restrict airflow. That’s why we install a proper filter cabinet sized for your system.' },
     ],
-    related: ['duct-cleaning', 'ventilation', 'ac-maintenance', 'thermostats'],
+    related: ['duct-sealing', 'ventilation', 'ac-maintenance', 'thermostats'],
   },
   {
     slug: 'thermostats', category: 'air', icon: 'dial',
@@ -480,7 +449,7 @@ export const services = [
     faqs: [
       { q: 'What’s the difference between an ERV and HRV?', a: 'Both exchange stale indoor air for fresh outdoor air while recovering energy. An ERV also transfers some moisture, which usually makes it the better fit for our climate.' },
     ],
-    related: ['indoor-air-quality', 'duct-cleaning', 'new-construction', 'zoning-systems'],
+    related: ['indoor-air-quality', 'duct-sealing', 'new-construction', 'zoning-systems'],
   },
 
   // ───────────── EMERGENCY ─────────────

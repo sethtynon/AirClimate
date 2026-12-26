@@ -21,3 +21,9 @@
 
 # www -> main domain and http -> https are handled by Netlify automatically
 # (primary domain + Force HTTPS), so no redirect rules are needed here.
+
+# Retired service page: send old links and Google results to the ductwork page.
+[[redirects]]
+  from = "/services/duct-cleaning/*"
+  to = "/services/ductwork/"
+  status = 301

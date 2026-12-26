@@ -258,7 +258,7 @@ const catCopy = {
   heating: { h1: 'Heating services in Stockton', title: 'Heating Services Stockton CA | Furnace Repair & Install | Air Climate', lead: 'Foggy Valley winters and colder foothill nights call for heat you can trust. Furnace and heater repair, replacement and tune-ups.' },
   heatpump: { h1: 'Heat pump services in Stockton', title: 'Heat Pump Services Stockton CA | Repair & Installation | Air Climate', lead: 'Efficient all-electric heating and cooling in one system. Installation, repair, replacement and maintenance for every major brand.' },
   ductless: { h1: 'Ductless mini-split services', title: 'Ductless Mini-Split Services Stockton CA | Air Climate', lead: 'Heat and cool individual rooms without ductwork — perfect for additions, garages, ADUs and the room that’s never comfortable.' },
-  air: { h1: 'Indoor air quality & duct services', title: 'Indoor Air Quality & Duct Services Stockton CA | Air Climate', lead: 'Cleaner air and ducts that deliver what you pay for. Filtration, duct cleaning, sealing, repair and replacement, ventilation, zoning and thermostats.' },
+  air: { h1: 'Indoor air quality & duct services', title: 'Indoor Air Quality & Duct Services Stockton CA | Air Climate', lead: 'Cleaner air and ducts that deliver what you pay for. Filtration, duct sealing, repair and replacement, ventilation, zoning and thermostats.' },
   build: { h1: 'Commercial & construction HVAC', title: 'Commercial HVAC & New Construction Stockton CA | Air Climate', lead: 'Rooftop units, light commercial service and maintenance, plus HVAC for new homes, ADUs, remodels and additions.' },
 };
 export function categoryPage(c, cities) {
@@ -390,7 +390,7 @@ export function cityPage(c, cities) {
     { q: `Do you install new AC and heating systems in ${c.name}?`, a: `Yes. We provide free in-home estimates for new air conditioners, furnaces, heat pumps and ductless systems in ${c.name} and handle the permit with ${c.home ? 'the city' : 'the local building department'}.` },
     { q: `What HVAC brands do you service in ${c.name}?`, a: 'All major brands, including Carrier, Trane, Lennox, Goodman, Rheem, Bryant, Daikin and Mitsubishi.' },
   ];
-  const featured = ['ac-repair', 'ac-installation', 'furnace-repair', 'heat-pump-installation', 'mini-split-installation', 'ac-tune-up', 'duct-cleaning', 'commercial-hvac'].map((x) => serviceBySlug[x]).filter(Boolean);
+  const featured = ['ac-repair', 'ac-installation', 'furnace-repair', 'heat-pump-installation', 'mini-split-installation', 'ac-tune-up', 'ductwork', 'commercial-hvac'].map((x) => serviceBySlug[x]).filter(Boolean);
   const title = `HVAC ${c.name} CA | AC & Heating Repair | Air Climate`;
   const desc = `Heating and air conditioning repair, replacement and maintenance in ${c.name}, CA. ${c.home ? 'Locally based in Stockton.' : `${c.distance} miles from our Stockton base.`} ${B.licenseLabel}. Call ${B.phone}.`;
   const schema = [
