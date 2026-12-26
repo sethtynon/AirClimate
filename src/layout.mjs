@@ -64,7 +64,7 @@ export function header(active = '') {
           <button class="drop-btn" type="button" aria-expanded="false">${esc(label)}${icon('chevron', 'ico ico-xs')}</button>
           <ul class="drop">${items.map(([href, text]) => `<li><a href="${href}">${esc(text)}</a></li>`).join('')}</ul>
         </li>`;
-  const svcDrops = navCats.map((c) => drop(c.name, c.key, c.items.map((s) => [svcLink(s), s.name]))).join('');
+  const svcDrops = navCats.map((c) => drop(c.name, c.key, [...c.items.map((s) => [svcLink(s), s.name]), ...(c.key === 'build' ? [['/property-management-hvac/', 'Property management']] : [])])).join('');
   const priceLink = `
         <li class="nav-plain${is('pricing')}"><a class="drop-btn" href="/pricing/">Pricing</a></li>`;
   const aboutDrop = drop('About', 'about', [
@@ -185,6 +185,31 @@ export function leadForm({ title = 'Request service', interest = '', cityName = 
   <button class="btn btn-primary btn-block" type="submit">Request service</button>
   <p class="form-error" role="alert" hidden></p>
   <p class="form-fine">By submitting, you agree that ${esc(B.shortName)} may call or text you about your request. We never sell your information.</p>
+</form>`;
+}
+
+// ───────────── PRICE SHEET REQUEST (property managers) ─────────────
+export function priceSheetForm() {
+  const sel = (id, name, label, opts) => `<div class="field"><label for="${id}">${label}</label><select id="${id}" name="${name}" required><option value="">Choose one</option>${opts.map((o) => `<option>${esc(o)}</option>`).join('')}</select></div>`;
+  return `
+<form class="lead-form" ${netlifyAttrs('property-management')} data-lead-form data-label="Send me the price sheet" novalidate>
+  ${netlifyHidden('property-management')}
+  <p class="form-title">Request the price sheet</p>
+  <p class="form-sub">Tell us what you manage and we’ll send your pricing.</p>
+  <div class="field"><label for="pm-name">Name</label><input id="pm-name" name="name" autocomplete="name" required></div>
+  <div class="field"><label for="pm-company">Company or property name</label><input id="pm-company" name="company" autocomplete="organization" required></div>
+  <div class="field"><label for="pm-email">Work email</label><input id="pm-email" name="email" type="email" autocomplete="email" required></div>
+  <div class="field"><label for="pm-phone">Phone</label><input id="pm-phone" name="phone" type="tel" autocomplete="tel" required></div>
+  ${sel('pm-role', 'role', 'I am a', ['Property management company', 'Apartment owner or manager', 'Landlord or rental owner', 'HOA or condo association', 'Real estate investor', 'Other'])}
+  ${sel('pm-units', 'units', 'Homes or units you manage', ['2 to 10', '11 to 50', '51 to 200', 'More than 200'])}
+  <div class="field"><label for="pm-cities">Where are they? <span class="opt">(optional)</span></label><input id="pm-cities" name="cities" placeholder="e.g. Stockton and Lodi"></div>
+  <input type="hidden" name="interest" value="Property manager price sheet">
+  <input type="hidden" name="page" data-page>
+  <input type="hidden" name="utm" data-utm>
+  <p class="hp" aria-hidden="true"><label>Leave this empty<input name="company_website" tabindex="-1" autocomplete="off"></label></p>
+  <button class="btn btn-primary btn-block" type="submit">Send me the price sheet</button>
+  <p class="form-error" role="alert" hidden></p>
+  <p class="form-fine">By submitting, you agree that ${esc(B.shortName)} may call, text or email you about your request. We never sell your information.</p>
 </form>`;
 }
 
@@ -335,7 +360,7 @@ export function footer(cities = [], { quoteTab = true } = {}) {
       ${navCats.filter((c) => ['cooling', 'heating', 'heatpump'].includes(c.key)).map(col).join('')}
       <div><p class="footer-h">Company</p><ul>
         <li><a href="/about/">About us</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/service-areas/">Service areas</a></li><li><a href="/comfort-plan/">Comfort Plan</a></li>
-        <li><a href="/services/">All services</a></li><li><a href="/faq/">FAQs</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
+        <li><a href="/services/">All services</a></li><li><a href="/property-management-hvac/">Property managers</a></li><li><a href="/faq/">FAQs</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
     </div>
   </div>
   <div class="footer-cities wrap">

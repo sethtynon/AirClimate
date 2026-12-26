@@ -53,7 +53,7 @@
     btn.disabled = true; btn.textContent = 'Sending…';
     // Email subject Netlify uses for the notification, e.g. "New lead: AC repair – Maria (95207)"
     var subj = form.querySelector('[data-subject]');
-    if (subj) subj.value = 'New lead: ' + (val(form, 'interest') || val(form, 'problem') || 'Website request') + ' – ' + val(form, 'name') + (val(form, 'zip') ? ' (' + val(form, 'zip') + ')' : '');
+    if (subj) subj.value = 'New lead: ' + (val(form, 'interest') || val(form, 'problem') || 'Website request') + ' – ' + val(form, 'name') + (val(form, 'company') ? ', ' + val(form, 'company') : '') + (val(form, 'zip') ? ' (' + val(form, 'zip') + ')' : '');
     var done = function () { try { sessionStorage.setItem('ac_lead', val(form, 'form-name') || '1'); } catch (e) {} location.href = '/thank-you/'; };
     var local = /^(localhost|127.0.0.1)$/.test(location.hostname);
     var custom = form.getAttribute('data-endpoint');
@@ -86,7 +86,7 @@
       if (err) { err.hidden = true; err.textContent = ''; }
       var bad = null;
       form.querySelectorAll('input[required], select[required]').forEach(function (f) { if (!checkField(f) && !bad) bad = f; });
-      if (bad) { if (err) { err.textContent = 'Please add your ' + labelOf(bad) + ' so we can reach you.'; err.hidden = false; } bad.focus(); return; }
+      if (bad) { if (err) { err.textContent = bad.tagName === 'SELECT' ? 'Please choose an option for “' + bad.labels[0].textContent.trim() + '.”' : 'Please add your ' + labelOf(bad) + ' so we can reach you.'; err.hidden = false; } bad.focus(); return; }
       send(form, form.querySelector('button[type="submit"]'), form.getAttribute('data-label') || 'Request service');
     });
   });

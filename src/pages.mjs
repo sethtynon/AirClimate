@@ -1,7 +1,7 @@
 // Page renderers. Each returns a full HTML document string.
 import {
   head, header, footer, wave, rule, sectionHead, callBtn, bookBtn, serviceCard, ctaBand, leadForm, quiz, generalSteps,
-  faqList, faqSchema, breadcrumbs, breadcrumbSchema, mapFrame, cityPills, businessSchema,
+  faqList, faqSchema, breadcrumbs, breadcrumbSchema, mapFrame, cityPills, businessSchema, priceSheetForm,
   esc, url, svcLink, cityLink, svcPhoto, B, icon, categories, services, photo, hoursList,
 } from './layout.mjs';
 import { serviceBySlug } from './data/services.mjs';
@@ -273,6 +273,7 @@ ${header(c.key)}
   <section class="section section-cream">
     <div class="wrap">
       <div class="svc-cards svc-cards-3">${list.map((s) => serviceCard(s)).join('')}</div>
+      ${c.key === 'build' ? `<a class="urgent-strip strip-navy" href="/property-management-hvac/">${icon('building')}<span><b>Manage rentals or apartments?</b> Ask for our property manager price sheet.</span>${icon('arrow', 'ico ico-sm')}</a>` : ''}
     </div>
   </section>
   ${areasSection(cities, { from: 'paper', limit: 12 })}
@@ -308,6 +309,7 @@ ${header(s.category)}
           <ul class="checks">${s.includes.map((x) => `<li>${icon('check', 'ico ico-sm')}${esc(x)}</li>`).join('')}</ul>
         </div>
         ${servicePriceBlock(s)}
+        ${s.slug.startsWith('commercial') ? `<a class="urgent-strip strip-navy" href="/property-management-hvac/">${icon('building')}<span><b>Manage rentals or apartments?</b> Ask for our property manager price sheet.</span>${icon('arrow', 'ico ico-sm')}</a>` : ''}
         <h2>Questions about ${esc(lc(s.name))}</h2>
         ${faqList(faqs)}
       </article>
@@ -557,6 +559,63 @@ ${header('about')}
   </section>
 </main>
 ${ctaBand({ from: 'cream' })}
+${footer(cities)}`;
+}
+
+// ═════════════ PROPERTY MANAGEMENT (price sheet by request; never show these prices publicly) ═════════════
+export function propertyPage(cities) {
+  const path = '/property-management-hvac/';
+  const crumbs = [{ name: 'Home', path: '/' }, { name: 'Property management', path }];
+  const near = cities.filter((c) => !c.home).slice(0, 8).map((c) => c.name).join(', ');
+  const faqs = [
+    { q: 'Do you offer HVAC pricing for property management companies?', a: `Yes. We have a separate price sheet for property managers, apartment owners and landlords with multiple homes. Request it on this page or call ${B.phone}.` },
+    { q: 'How do I get the price sheet?', a: 'Fill out the short form with your company, how many homes or units you manage and where they are. We’ll follow up with your pricing.' },
+    { q: 'What work can you do across our properties?', a: 'Heating and air conditioning repair, system replacements, seasonal tune-ups, ductwork and thermostats, for single-family rentals, duplexes and apartments.' },
+    { q: 'What brands and systems do you work on?', a: 'All major brands, including split systems, heat pumps, rooftop package units, wall heaters and ductless mini-splits.' },
+    { q: 'Where do you work with property managers?', a: `Stockton, ${near} and nearby cities.` },
+  ];
+  const li = (x) => `<li>${icon('check', 'ico ico-sm')}${esc(x)}</li>`;
+  return `${head({
+    title: 'HVAC for Property Management Companies | Stockton CA | Air Climate',
+    description: `Heating and AC service for property managers, apartments and landlords in Stockton and nearby cities. Request our property manager price sheet or call ${B.phone}.`,
+    path, schema: [
+      { '@context': 'https://schema.org', '@type': 'Service', name: 'HVAC service for property management companies', serviceType: 'Property management HVAC', url: url(path), provider: { '@id': url('/#business') },
+        audience: { '@type': 'BusinessAudience', audienceType: 'Property management companies, apartment owners, landlords and HOAs' }, areaServed: cities.map((c) => ({ '@type': 'City', name: `${c.name}, CA` })) },
+      businessSchema([]), breadcrumbSchema(crumbs), faqSchema(faqs)],
+  })}
+${body()}
+${header('build')}
+<main id="main">
+  ${subhero({ crumbs, h1: 'HVAC for property management companies', lead: 'Heating and air conditioning for apartments, rental homes and multi-unit properties in Stockton and nearby cities, with volume pricing for the people who manage them.', img: photo('package-ridge', 1600, 700), actions: false,
+    extra: `<div class="btn-row"><a class="btn btn-primary" href="#request">Request the price sheet</a>${callBtn('btn-outline-light')}</div>` })}
+  <section class="section section-cream">
+    <div class="wrap content-grid">
+      <article class="prose">
+        <h2>One HVAC company for all your properties</h2>
+        <p>When you manage ten homes or two hundred units, you need to know what heating and air work will cost before the call comes in. We have a price sheet made for property managers. Tell us what you manage and we’ll send it to you.</p>
+        <h2>Who it’s for</h2>
+        <ul class="checks">${['Property management companies', 'Apartment owners and managers', 'Landlords with multiple rentals', 'HOAs and condo associations', 'Real estate investors', 'Multi-family and duplex owners'].map(li).join('')}</ul>
+        <div class="includes">
+          <h2>What we can price for you</h2>
+          <ul class="checks">${['Furnace, AC and coil replacements', 'Heat pump systems', 'Rooftop package units', 'Repairs on all major brands', 'Tune-ups across your units', 'Ductwork repair and replacement', 'Thermostats', 'Between-tenant system checks'].map(li).join('')}</ul>
+        </div>
+        <h2>How to get your pricing</h2>
+        <ol class="pm-steps">
+          <li><b>Send the form.</b> Tell us how many homes or units you manage and where they are.</li>
+          <li><b>We follow up.</b> We’ll go over the equipment you have and the work you need most.</li>
+          <li><b>You get your price sheet.</b> Keep it on hand for the next repair or replacement.</li>
+        </ol>
+        <h2>Questions from property managers</h2>
+        ${faqList(faqs)}
+      </article>
+      <aside class="side" id="request">
+        ${priceSheetForm()}
+        <a class="side-call" href="${B.phoneHref}">${icon('phone')}<span><small>Prefer to talk?</small>${B.phone}</span></a>
+      </aside>
+    </div>
+  </section>
+</main>
+${ctaBand({ h: 'Have a unit down right now?', p: 'Call or text us with the property address and we’ll get you scheduled.', from: 'cream' })}
 ${footer(cities)}`;
 }
 

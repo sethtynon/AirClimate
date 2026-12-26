@@ -466,6 +466,9 @@ p { margin: 0 0 1em; }
 .pc-lead-h { font-weight: 700; line-height: 1.35; margin-bottom: var(--s3); }
 .hero-price { margin: var(--s5) 0 0; }
 
+.pm-steps { margin: 0; padding-left: 22px; display: grid; gap: var(--s3); }
+.pm-steps li::marker { font-family: var(--f-display); font-weight: 800; color: var(--orange); }
+
 /* Price tables */
 .ptable-wrap { overflow-x: auto; background: #fff; border-radius: var(--r-md); box-shadow: var(--sh-1); margin: var(--s4) 0; }
 .ptable { width: 100%; border-collapse: collapse; line-height: 1.4; }
@@ -513,6 +516,8 @@ p { margin: 0 0 1em; }
 .urgent-strip span { flex: 1; }
 .urgent-strip:hover { transform: translateY(-3px); }
 .urgent-strip:active { transform: scale(.99); }
+.strip-navy { background: var(--navy); color: var(--cream); margin-top: var(--s6); }
+.strip-navy > .ico:first-child { color: var(--orange); }
 .county-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s5); margin-top: var(--s7); }
 .county { background: #fff; border-radius: var(--r-lg); padding: var(--s5); box-shadow: var(--sh-1); }
 .county h2 { font-size: 1.3rem; margin-bottom: var(--s3); padding-bottom: var(--s3); border-bottom: 3px solid var(--cream); }
