@@ -5,11 +5,12 @@ import {
   esc, url, asset, svcLink, cityLink, svcPhoto, B, icon, categories, services, photo, hoursList,
 } from './layout.mjs';
 import { serviceBySlug } from './data/services.mjs';
-import { zoneCopy } from './data/cities.mjs';
+import { cityPages } from './data/city-pages.mjs';
+import { cityFacts } from './data/city-facts.mjs';
 import { categoryPhoto, gallery } from './data/photos.mjs';
 import {
   calcSection, systemTable, overviewTable, systemFaq, withCostFaq, servicePriceBlock, serviceOffers, pricingFaqs, priceCatalogSchema,
-  systems, pricesUpdated,
+  systems, pricesUpdated, priceSpan,
 } from './pricing-blocks.mjs';
 import { servicePricing } from './data/pricing.mjs';
 
@@ -22,7 +23,7 @@ export const categoryPath = catLink;
 const tuneUp = B.specials.find((o) => o.key === 'tune-up');
 
 // ───────────── shared blocks ─────────────
-function subhero({ crumbs, h1, lead, img, eyebrow = '', actions = true, extra = '' }) {
+function subhero({ crumbs, h1, lead, img, eyebrow = '', actions = true, extra = '', next = 'cream' }) {
   return `<section class="subhero">
     <img class="subhero-bg" src="${img}" alt="" width="1600" height="700">
     <span class="subhero-tint" aria-hidden="true"></span>
@@ -35,7 +36,7 @@ function subhero({ crumbs, h1, lead, img, eyebrow = '', actions = true, extra = 
       ${extra}
     </div>
   </section>
-  ${wave('navy', 'cream')}`;
+  ${wave('navy', next)}`;
 }
 
 const whyItems = [
@@ -368,71 +369,116 @@ ${ctaBand({ from: 'cream' })}
 ${footer(cities)}`;
 }
 
-// ═════════════ CITY PAGE ═════════════
-export function cityPage(c, cities) {
-  const crumbs = [{ name: 'Home', path: '/' }, { name: 'Service areas', path: '/service-areas/' }, { name: `${c.name}, CA`, path: cityLink(c) }];
-  const zc = zoneCopy[c.zone];
+// ═════════════ CITY PAGES ═════════════
+// Copy: data/city-pages.mjs. Numbers: data/city-facts.mjs. Each city picks one of five layouts,
+// and real jobs or a review move to the top of the page as soon as they are added.
+const rich = (t) => esc(t)
+  .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+  .replace(/\[(.+?)\]\((\/[^)]*)\)/g, '<a href="$2">$1</a>');
+const priceText = (t) => rich(t.replace(/\{([\w-]+)\}/g, (_, k) => priceSpan(k)));
+
+const DECADES = ['Pre-1950', '1950s', '1960s', '1970s', '1980s', '1990s', '2000s', '2010s', '2020s'];
+const FUELS = { gas: 'natural gas', propane: 'propane', electric: 'electricity', wood: 'wood' };
+const cityServices = [
+  'ac-repair', 'furnace-repair', 'heat-pump-installation', 'ac-replacement', 'ac-tune-up', 'mini-split-installation',
+  'furnace-replacement', 'ductwork', 'thermostats', 'heat-pump-repair', 'duct-sealing', 'commercial-hvac',
+];
+
+const cityBlocks = (c, d, cities) => {
+  const { homes, wx } = cityFacts[c.name];
+  const text = ([h, ...rest]) => `<h2>${esc(h)}</h2>${rest.map((x) => (typeof x === 'string' ? `<p>${rich(x)}</p>` : placeList(x))).join('')}`;
+  const placeList = (o) => `<dl class="cp-places">${Object.entries(o).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${rich(v)}</dd></div>`).join('')}</dl>`;
+  const block = (k, cls = '') => (d[k] ? `<div class="cp-block ${cls}">${text(d[k])}</div>` : '');
+  const top = homes ? Math.max(...homes.built) : 0;
   const nearby = cities.filter((x) => x.slug !== c.slug)
     .map((x) => ({ ...x, d: Math.hypot((x.lat - c.lat) * 69, (x.lng - c.lng) * 54.6) }))
-    .sort((a, b) => a.d - b.d).slice(0, 8);
-  const faqs = [
-    systemFaq('ac-furnace', c.name), systemFaq('heat-pump', c.name),
-    { q: `Do you offer HVAC service in ${c.name}?`, a: `Yes. ${c.home ? `${c.name} is our home base` : `${c.name} is about ${c.distance} miles from our Stockton base`}, right in our service area. Call ${B.phone} to schedule.` },
-    { q: `Do you install new AC and heating systems in ${c.name}?`, a: `Yes. We provide free in-home estimates for new air conditioners, furnaces, heat pumps and ductless systems in ${c.name} and handle the permit with ${c.home ? 'the city' : 'the local building department'}.` },
-    { q: `What HVAC brands do you service in ${c.name}?`, a: 'All major brands, including Carrier, Trane, Lennox, Goodman, Rheem, Bryant, Daikin and Mitsubishi.' },
-  ];
-  const featured = ['ac-repair', 'ac-installation', 'furnace-repair', 'heat-pump-installation', 'mini-split-installation', 'ac-tune-up', 'ductwork', 'commercial-hvac'].map((x) => serviceBySlug[x]).filter(Boolean);
-  const title = `HVAC ${c.name} CA | AC & Heating Repair | Air Climate`;
-  const desc = `Heating and air conditioning repair, replacement and maintenance in ${c.name}, CA. ${c.home ? 'Locally based in Stockton.' : `${c.distance} miles from our Stockton base.`} ${B.licenseLabel}. Call ${B.phone}.`;
-  const schema = [
-    { ...businessSchema([c.name]), '@id': url(`${cityLink(c)}#business`) },
-    breadcrumbSchema(crumbs), faqSchema(faqs),
-  ];
-  return `${head({ title, description: desc, path: cityLink(c), schema })}
-${body()}
+    .sort((a, b) => a.d - b.d).slice(0, 5);
+  const at = cities.findIndex((x) => x.slug === c.slug);
+  const svc = [0, 1, 2, 3].map((i) => serviceBySlug[cityServices[(at * 5 + i * 3) % cityServices.length]]).filter(Boolean);
+
+  return {
+    block,
+    // column chart of home ages
+    chart: homes && `<figure class="cp-chart"><figcaption>When ${esc(c.name)} homes were built <small>Census estimates, % of homes</small></figcaption>
+      <ol>${homes.built.map((v, i) => `<li class="${v === top ? 'is-top' : ''}"><span class="cp-bar"><b>${v}</b><span class="cp-col" style="height:${Math.round((v / top) * 100)}%"></span></span><small>${DECADES[i]}</small></li>`).join('')}</ol></figure>`,
+    // one bar split in three
+    band: homes && (() => {
+      const [b, ...r] = homes.built; const sum = (a) => a.reduce((x, y) => x + y, 0);
+      const parts = [[sum([b, ...r.slice(0, 3)]), 'before 1980'], [sum(r.slice(3, 5)), '1980 to 1999'], [sum(r.slice(5)), '2000 on']];
+      return `<figure class="cp-band"><figcaption>${esc(c.name)} homes by age</figcaption><div>${parts.map(([v, l]) => `<span style="flex:${v}"><b>${v}%</b><small>${l}</small></span>`).join('')}</div></figure>`;
+    })(),
+    stats: `<dl class="cp-stats"><div><dt>average July high</dt><dd>${Math.round(wx.julHi)}°</dd></div><div><dt>days a year at 90° or more</dt><dd>${wx.d90}</dd></div><div><dt>freezing mornings</dt><dd>${wx.f32}</dd></div></dl>`,
+    // July and January ranges on one scale
+    temps: `<figure class="cp-temps">${[['July', wx.julLo, wx.julHi], ['January', wx.janLo, wx.janHi]].map(([m, lo, hi]) => `<div><b>${m}</b><span class="cp-track"><span class="cp-range cp-${m.toLowerCase()}" style="left:${lo - 30}%;width:${hi - lo}%"><i>${Math.round(lo)}°</i><i>${Math.round(hi)}°</i></span></span></div>`).join('')}</figure>`,
+    glance: `<dl class="cp-glance">${[
+      homes && ['Typical home built', homes.median],
+      homes && ['Main heat', Object.entries(homes.fuel).filter(([, v]) => v >= 15).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${FUELS[k]} ${v}%`).join(', ')],
+      ['July high', `${Math.round(wx.julHi)}°`], ['January low', `${Math.round(wx.janLo)}°`], ['Rain', `${Math.round(wx.rain)} in.`],
+    ].filter(Boolean).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`,
+    pic: (cls = '') => (d.photo ? `<figure class="cp-pic ${cls}"><span class="framed"><img src="${photo(d.photo[0], cls.includes('tall') ? 900 : 1600, cls.includes('tall') ? 1125 : 1100)}" alt="${esc(d.photo[1])}" loading="lazy" width="${cls.includes('tall') ? 900 : 1600}" height="${cls.includes('tall') ? 1125 : 1100}"><span class="tint" aria-hidden="true"></span></span><figcaption>${esc(d.photo[1])}</figcaption></figure>` : ''),
+    price: `<p class="cp-price">${icon('tag', 'ico')}<span>${priceText(d.price)}</span></p>`,
+    faqs: `<h2>${esc(c.name)} questions</h2>${faqList(d.faqs.map(([q, a]) => ({ q, a })))}`,
+    form: `<div id="request">${leadForm({ title: d.form, cityName: c.name })}</div>`,
+    jobs: d.jobs?.length ? `<section class="section section-paper"><div class="wrap">
+      ${sectionHead({ h: `Recent work in ${c.name}` })}
+      <ul class="cp-jobs">${d.jobs.map((j) => `<li><img src="${photo(j.photo, 800, 560)}" alt="${esc(j.title)}" loading="lazy" width="800" height="560"><div><h3>${esc(j.title)}</h3><p class="cp-area">${icon('pin', 'ico ico-sm')}${esc(j.area)}</p><p><strong>The problem:</strong> ${esc(j.problem)}</p><p><strong>What we did:</strong> ${esc(j.fix)}</p></div></li>`).join('')}</ul></div></section>` : '',
+    review: d.review ? `<section class="section-tight section-cream"><div class="wrap narrow"><figure class="review cp-review"><div class="review-stars" aria-label="${d.review.stars} out of 5 stars">${icon('star', 'ico ico-sm').repeat(d.review.stars)}</div><blockquote>${esc(d.review.text)}</blockquote><figcaption>${esc(d.review.name)}, ${esc(c.name)}</figcaption></figure></div></section>` : '',
+    links: `<section class="section-tight section-cream cp-links"><div class="wrap">
+      <nav aria-label="Services"><ul>${svc.map((s) => `<li><a href="${svcLink(s)}">${esc(s.name)}</a></li>`).join('')}</ul></nav>
+      <nav aria-label="Nearby towns"><ul>${nearby.map((n) => `<li><a href="${cityLink(n)}">${icon('pin', 'ico ico-sm')}${esc(n.name)}</a></li>`).join('')}</ul></nav>
+    </div></section>`,
+    map: mapFrame(`${c.name}, CA`, 12, `Map of ${c.name}, CA`),
+  };
+};
+
+const sec = (bg, inner, cls = '') => `<section class="section section-${bg} ${cls}"><div class="wrap">${inner}</div></section>`;
+const two = (a, b, cls = '') => `<div class="cp-two ${cls}"><div>${a}</div><div>${b}</div></div>`;
+const cityLayouts = {
+  // home ages lead
+  homes: (x) => sec('cream', two(x.block('home', 'cp-lead'), x.chart || '', 'cp-top') + x.price)
+    + sec('navy', two(x.block('wx'), x.stats, 'cp-mid'))
+    + sec('paper', two(x.block('places') + x.block('extra'), x.pic(), 'cp-top'))
+    + sec('cream', two(x.block('permit') + x.faqs, x.form, 'cp-form-side')),
+  // neighborhoods lead
+  places: (x) => sec('paper', x.block('places', 'cp-lead cp-grid'))
+    + sec('cream', two(x.pic('cp-tall'), x.block('home') + (x.band || '') + x.block('wx') + x.price, 'cp-mid cp-photo-left'))
+    + sec('navy', `<div class="cp-cols">${x.block('permit', x.block('extra') ? '' : 'cp-wide')}${x.block('extra')}</div>`)
+    + sec('paper', two(x.form, x.faqs, 'cp-form-left')),
+  // climate leads, numbers sit in the header
+  weather: (x) => sec('cream', two(x.block('wx', 'cp-lead'), x.block('extra', 'cp-card'), 'cp-top'))
+    + sec('paper', two(x.pic(), x.block('home') + x.price, 'cp-mid cp-photo-left'))
+    + sec('cream', two(x.block('places') + x.block('permit'), x.map, 'cp-top'))
+    + sec('paper', two(x.faqs, x.form, 'cp-form-side')),
+  // small towns: one column to read, with the form alongside
+  country: (x) => sec('paper', two(`${x.glance}${x.block('extra')}${x.block('home')}${x.block('wx')}${x.block('places')}${x.price}${x.block('permit')}${x.faqs}`, x.form + x.map, 'cp-form-side cp-read')),
+  // the local quirk leads (power company, fuel, terrain)
+  local: (x) => sec('paper', two(x.block('extra', 'cp-lead'), x.form, 'cp-form-side'))
+    + sec('cream', two(x.block('home') + (x.band || '') + x.price, x.pic('cp-tall'), 'cp-mid cp-photo-right'))
+    + sec('navy', two(x.temps, x.block('wx'), 'cp-mid'))
+    + sec('paper', `<div class="cp-cols">${x.block('places')}<div>${x.block('permit')}</div></div>`)
+    + sec('cream', `<div class="narrow cp-mx">${x.faqs}</div>`),
+};
+
+export function cityPage(c, cities) {
+  const d = cityPages[c.name];
+  if (!d) throw new Error(`No copy for ${c.name} in src/data/city-pages.mjs`);
+  const crumbs = [{ name: 'Home', path: '/' }, { name: 'Service areas', path: '/service-areas/' }, { name: `${c.name}, CA`, path: cityLink(c) }];
+  const faqs = d.faqs.map(([q, a]) => ({ q, a }));
+  const schema = [{ ...businessSchema([c.name]), '@id': url(`${cityLink(c)}#business`) }, breadcrumbSchema(crumbs), faqSchema(faqs)];
+  const x = cityBlocks(c, d, cities);
+  const hero = d.layout === 'country'
+    ? `<section class="cp-hero section-cream"><div class="wrap cp-two cp-mid"><div>${breadcrumbs(crumbs)}<h1>${esc(d.h1)}</h1><p class="cp-hero-lead">${esc(d.lead)}</p><div class="btn-row">${bookBtn('Book Online', '#request')}${callBtn()}</div></div>
+      <figure class="cp-pic"><span class="framed"><img src="${photo(d.photo?.[0] || d.hero, 1600, 1100)}" alt="${esc(d.photo?.[1] || '')}" width="1600" height="1100"><span class="tint" aria-hidden="true"></span></span>${d.photo ? `<figcaption>${esc(d.photo[1])}</figcaption>` : ''}</figure></div></section>`
+    : subhero({ crumbs, h1: d.h1, lead: d.lead, img: photo(d.hero, 1600, 700), extra: d.layout === 'weather' ? x.stats : '', next: ['places', 'local'].includes(d.layout) ? 'paper' : 'cream' });
+  return `${head({ title: d.title, description: d.desc, path: cityLink(c), schema })}
+${body(`city city-${d.layout}`)}
 ${header('about')}
 <main id="main">
-  ${subhero({ crumbs, h1: `Heating & air conditioning in ${c.name}, CA`, lead: `AC repair, furnace repair, new systems and tune-ups for ${c.name} homes and businesses${c.home ? ' — from our home base right here in Stockton.' : `, ${c.distance} miles from our Stockton base.`}`, img: photo(c.zone === 'foothill' ? 'cozy' : 'house', 1600, 700), eyebrow: `${c.county} County` })}
-  <section class="section section-cream">
-    <div class="wrap content-grid">
-      <article class="prose">
-        <h2>Your local HVAC team for ${esc(c.name)}</h2>
-        <p>${esc(c.note)}</p>
-        <p>${esc(zc.climate)}</p>
-        ${mapFrame(`${c.name}, CA`, 12, `Map of ${c.name}, CA`)}
-        <div class="tip"><p class="tip-h">${icon('leaf', 'ico ico-sm')}Local tip</p><p>${esc(zc.tip)}</p></div>
-        <h2>Why ${esc(c.name)} calls Air Climate</h2>
-        <ul class="checks">
-          <li>${icon('check', 'ico ico-sm')}Licensed California contractor — ${B.licenseLabel}</li>
-          <li>${icon('check', 'ico ico-sm')}Upfront pricing approved by you before work starts</li>
-          <li>${icon('check', 'ico ico-sm')}Residential, commercial and new construction HVAC</li>
-          <li>${icon('check', 'ico ico-sm')}Repairs on all major brands</li>
-        </ul>
-        <h2>Heating and air prices in ${esc(c.name)}</h2>
-        ${overviewTable(`${c.name}, CA`)}
-        <p class="ptable-note"><a href="/pricing/#price-calculator">Price it out for your home</a></p>
-        <h2>${esc(c.name)} HVAC questions</h2>
-        ${faqList(faqs)}
-      </article>
-      <aside class="side" id="request">
-        ${leadForm({ title: `Request service in ${c.name}`, cityName: c.name })}
-        <a class="side-call" href="${B.phoneHref}">${icon('phone')}<span><small>Prefer to talk?</small>${B.phone}</span></a>
-        <div class="side-box">
-          <p class="side-h">Nearby areas we serve</p>
-          <ul>${nearby.map((n) => `<li><a href="${cityLink(n)}">${icon('pin', 'ico ico-sm')}${esc(n.name)}</a></li>`).join('')}</ul>
-        </div>
-      </aside>
-    </div>
-  </section>
-  <section class="section section-paper">
-    <div class="wrap">
-      ${sectionHead({ eyebrow: `Services in ${c.name}`, h: `HVAC services in ${c.name}`, cls: 'center' })}
-      <div class="svc-cards svc-cards-4 phone-4">${featured.map((s) => serviceCard(s)).join('')}</div>
-      <p class="center more-link"><a class="text-link" href="/services/">See every service ${icon('arrow', 'ico ico-xs')}</a></p>
-    </div>
-  </section>
+  ${hero}
+  ${x.jobs}${x.review}
+  ${cityLayouts[d.layout](x)}
+  ${x.links}
 </main>
-${ctaBand({ h: `Need heating or AC service in ${c.name}?`, from: 'paper' })}
 ${footer(cities)}`;
 }
 

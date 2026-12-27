@@ -4,6 +4,7 @@ import { esc, url, icon, sectionHead, netlifyAttrs, netlifyHidden, B } from './l
 
 const rows = (s) => s.prices.filter(Boolean);
 const span = (s) => [rows(s)[0][0], rows(s).at(-1).at(-1)]; // lowest and highest price for a system
+export const priceSpan = (key) => span(systemByKey[key]).map(usd).join(' to ');
 const paras = (list) => list.map((x) => `<p>${esc(x)}</p>`).join('');
 
 // ───────────── CALCULATOR ─────────────

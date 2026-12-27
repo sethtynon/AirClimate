@@ -27,6 +27,8 @@ Deploy on Netlify, Cloudflare Pages or Vercel — Build command: `node build.mjs
 | Phone, license, radius, domain, form endpoint, map, review links, specials | `src/data/business.mjs` |
 | Service pages | `src/data/services.mjs`, `src/data/services-extra.mjs` |
 | City pages (auto-filtered to the radius) | `src/data/cities.mjs` |
+| **City page words, real jobs and reviews** | `src/data/city-pages.mjs` (add to `jobs` or `review` and the section appears at the top of that page) |
+| Local numbers and where they came from | `src/data/city-facts.mjs`, `CITY-SOURCES.md` |
 | Ad landing pages + their quiz questions | `src/data/landing.mjs` |
 | Photos (stand-ins) | `src/data/photos.mjs` |
 | Page templates | `src/pages.mjs`, `src/layout.mjs` |
