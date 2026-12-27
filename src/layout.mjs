@@ -169,13 +169,13 @@ export function leadForm({ title = 'Request service', interest = '', cityName = 
   const opts = ['AC repair', 'Heating repair', 'New system estimate', 'Heat pump estimate', 'Tune-up / maintenance', 'Ductwork or air quality', 'Commercial HVAC', 'New construction bid', 'Something else'];
   if (interest && !opts.includes(interest)) opts.unshift(interest);
   return `
-<form class="lead-form" ${netlifyAttrs(formName)} data-lead-form novalidate>
+<form class="lead-form" ${netlifyAttrs(formName)} data-lead-form>
   ${netlifyHidden(formName)}
   <p class="form-title">${esc(title)}</p>
   <p class="form-sub">${note || `We’ll call you back to confirm a time.`}</p>
   <div class="field"><label for="${id}-name">Name</label><input id="${id}-name" name="name" autocomplete="name" required></div>
   <div class="field-row">
-    <div class="field"><label for="${id}-phone">Phone</label><input id="${id}-phone" name="phone" type="tel" autocomplete="tel" required></div>
+    <div class="field"><label for="${id}-phone">Phone</label><input id="${id}-phone" name="phone" type="tel" autocomplete="tel" minlength="10" required></div>
     <div class="field"><label for="${id}-zip">ZIP code</label><input id="${id}-zip" name="zip" inputmode="numeric" autocomplete="postal-code" required pattern="[0-9]{5}" maxlength="5"></div>
   </div>
   <div class="field"><label for="${id}-interest">What do you need?</label>
@@ -197,14 +197,14 @@ export function leadForm({ title = 'Request service', interest = '', cityName = 
 export function priceSheetForm() {
   const sel = (id, name, label, opts) => `<div class="field"><label for="${id}">${label}</label><select id="${id}" name="${name}" required><option value="">Choose one</option>${opts.map((o) => `<option>${esc(o)}</option>`).join('')}</select></div>`;
   return `
-<form class="lead-form" ${netlifyAttrs('property-management')} data-lead-form data-label="Send me the price sheet" novalidate>
+<form class="lead-form" ${netlifyAttrs('property-management')} data-lead-form data-label="Send me the price sheet">
   ${netlifyHidden('property-management')}
   <p class="form-title">Request the price sheet</p>
   <p class="form-sub">Tell us what you manage and we’ll send your pricing.</p>
   <div class="field"><label for="pm-name">Name</label><input id="pm-name" name="name" autocomplete="name" required></div>
   <div class="field"><label for="pm-company">Company or property name</label><input id="pm-company" name="company" autocomplete="organization" required></div>
   <div class="field"><label for="pm-email">Work email</label><input id="pm-email" name="email" type="email" autocomplete="email" required></div>
-  <div class="field"><label for="pm-phone">Phone</label><input id="pm-phone" name="phone" type="tel" autocomplete="tel" required></div>
+  <div class="field"><label for="pm-phone">Phone</label><input id="pm-phone" name="phone" type="tel" autocomplete="tel" minlength="10" required></div>
   ${sel('pm-role', 'role', 'I am a', ['Property management company', 'Apartment owner or manager', 'Landlord or rental owner', 'HOA or condo association', 'Real estate investor', 'Other'])}
   ${sel('pm-units', 'units', 'Homes or units you manage', ['2 to 10', '11 to 50', '51 to 200', 'More than 200'])}
   <div class="field"><label for="pm-cities">Where are they? <span class="opt">(optional)</span></label><input id="pm-cities" name="cities" placeholder="e.g. Stockton and Lodi"></div>
@@ -231,7 +231,7 @@ export function quiz({ steps, title = 'Get started', interest = '', company = fa
       </div>
     </fieldset>`).join('');
   return `
-<form class="quiz" ${netlifyAttrs(formName)} data-quiz data-total="${total}" novalidate>
+<form class="quiz" ${netlifyAttrs(formName)} data-quiz data-total="${total}">
   ${netlifyHidden(formName)}
   <div class="qz-top">
     <p class="qz-title">${esc(title)}</p>
@@ -242,15 +242,15 @@ export function quiz({ steps, title = 'Get started', interest = '', company = fa
   ${stepHtml}
   <fieldset class="qz-step" data-step="${steps.length}" hidden>
     <legend class="qz-q">What’s the ZIP code where you need service?</legend>
-    <div class="field"><label for="${id}-zip" class="sr-only">ZIP code</label><input id="${id}-zip" name="zip" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" placeholder="e.g. 95207" data-qz-required></div>
+    <div class="field"><label for="${id}-zip" class="sr-only">ZIP code</label><input id="${id}-zip" name="zip" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5}" maxlength="5" placeholder="e.g. 95207" required data-qz-required></div>
     <p class="qz-note" data-zip-note hidden></p>
     <button class="btn btn-primary btn-block" type="button" data-qz-next>Continue ${icon('arrow', 'ico ico-sm')}</button>
   </fieldset>
   <fieldset class="qz-step" data-step="${steps.length + 1}" hidden>
     <legend class="qz-q">Great — where should we reach you?</legend>
-    <div class="field"><label for="${id}-name">Name</label><input id="${id}-name" name="name" autocomplete="name" data-qz-required></div>
+    <div class="field"><label for="${id}-name">Name</label><input id="${id}-name" name="name" autocomplete="name" required data-qz-required></div>
     ${company ? `<div class="field"><label for="${id}-co">Company</label><input id="${id}-co" name="company" autocomplete="organization"></div>` : ''}
-    <div class="field"><label for="${id}-phone">Phone</label><input id="${id}-phone" name="phone" type="tel" autocomplete="tel" data-qz-required></div>
+    <div class="field"><label for="${id}-phone">Phone</label><input id="${id}-phone" name="phone" type="tel" autocomplete="tel" minlength="10" required data-qz-required></div>
     <div class="field"><label for="${id}-email">Email <span class="opt">(optional)</span></label><input id="${id}-email" name="email" type="email" autocomplete="email"></div>
     <input type="hidden" name="interest" value="${esc(interest)}">
     <input type="hidden" name="page" data-page>

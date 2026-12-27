@@ -42,6 +42,7 @@
   var utmString = Object.keys(found).map(function (k) { return k + '=' + found[k]; }).join('&');
 
   function prep(form) {
+    form.noValidate = true; // we show our own messages; without this script the browser enforces the required fields
     var page = form.querySelector('[data-page]');
     var utm = form.querySelector('[data-utm]');
     if (page) page.value = location.pathname;
@@ -65,7 +66,7 @@
       .catch(function () {
         btn.disabled = false; btn.textContent = label;
         var err = form.querySelector('.form-error');
-        if (err) { err.textContent = 'That didn’t go through. Please call (209) 642-9021 and we’ll take care of you.'; err.hidden = false; }
+        if (err) { btn.after(err); err.textContent = 'That didn’t go through. Please call (209) 642-9021 and we’ll take care of you.'; err.hidden = false; }
       });
   }
   function checkField(f) {
@@ -77,6 +78,24 @@
   }
   function labelOf(f) { return f.labels && f.labels[0] ? f.labels[0].textContent.toLowerCase().replace(/\s*\(.*\)/, '').trim() : 'details'; }
 
+  // Put the message right under the field, so a phone keyboard doesn't cover it.
+  function under(f, err) { f.closest('.field').append(err); }
+  // One clear message for whatever is missing. Returns true when the form is ready to send.
+  function ready(fields, err) {
+    var bad = Array.prototype.filter.call(fields, function (f) { return !checkField(f); });
+    if (!bad.length) return true;
+    var f = bad[0], text = f.value.trim();
+    var names = bad.map(function (b) { return b.name; });
+    if (f.tagName === 'SELECT') err.textContent = 'Please choose an option for “' + f.labels[0].textContent.trim() + '.”';
+    else if (!text && names.indexOf('name') > -1 && names.indexOf('phone') > -1 && !bad[names.indexOf('phone')].value.trim()) err.textContent = 'Please add your name and phone number so we can call you back.';
+    else if (f.name === 'phone') err.textContent = text ? 'That phone number looks incomplete. Please enter all 10 digits.' : 'Please add your phone number so we can call you back.';
+    else if (f.name === 'zip') err.textContent = 'Please enter a 5-digit ZIP code.';
+    else if (f.type === 'email' && text) err.textContent = 'Please check your email address.';
+    else err.textContent = 'Please add your ' + labelOf(f) + '.';
+    under(f, err); err.hidden = false; f.focus();
+    return false;
+  }
+
   // ── Simple lead forms ──
   document.querySelectorAll('[data-lead-form]').forEach(function (form) {
     prep(form);
@@ -84,9 +103,7 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (err) { err.hidden = true; err.textContent = ''; }
-      var bad = null;
-      form.querySelectorAll('input[required], select[required]').forEach(function (f) { if (!checkField(f) && !bad) bad = f; });
-      if (bad) { if (err) { err.textContent = bad.tagName === 'SELECT' ? 'Please choose an option for “' + bad.labels[0].textContent.trim() + '.”' : 'Please add your ' + labelOf(bad) + ' so we can reach you.'; err.hidden = false; } bad.focus(); return; }
+      if (!ready(form.querySelectorAll('input[required], select[required]'), err)) return;
       send(form, form.querySelector('button[type="submit"]'), form.getAttribute('data-label') || 'Request service');
     });
   });
@@ -171,7 +188,7 @@
     var zip = form.querySelector('input[name=zip]');
     var zipNote = form.querySelector('[data-zip-note]');
     function zipNext() {
-      if (!checkField(zip)) { err.textContent = 'Please enter a 5-digit ZIP code.'; err.hidden = false; zip.focus(); return; }
+      if (!checkField(zip)) { under(zip, err); err.textContent = 'Please enter a 5-digit ZIP code.'; err.hidden = false; zip.focus(); return; }
       if (!inArea.test(zip.value) && zipNote.hidden) {
         zipNote.textContent = 'That ZIP may be outside our usual service area. Tap Continue and we’ll let you know either way.';
         zipNote.hidden = false; return;
@@ -186,9 +203,7 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (i !== total - 1) return;
-      var bad = null;
-      steps[i].querySelectorAll('[data-qz-required]').forEach(function (f) { if (!checkField(f) && !bad) bad = f; });
-      if (bad) { err.textContent = 'Please add your ' + labelOf(bad) + ' so we can reach you.'; err.hidden = false; bad.focus(); return; }
+      if (!ready(steps[i].querySelectorAll('[data-qz-required]'), err)) return;
       send(form, form.querySelector('button[type="submit"]'), 'Get my call back');
     });
     show(0, false);
@@ -202,6 +217,16 @@
     var f = n.parentNode.querySelector('form [name="interest"]');
     if (f) f.value = n.getAttribute('data-lead');
   });
+
+  // ── Swipe rows on phones (coupons, reviews): the dots show which card you're on ──
+  function followDots(list, dots) {
+    list.addEventListener('scroll', function () {
+      var end = list.scrollLeft + list.clientWidth >= list.scrollWidth - 4;
+      var at = end ? list.children.length - 1 : Math.round(list.scrollLeft / (list.children[1].offsetLeft - list.children[0].offsetLeft));
+      for (var k = 0; k < dots.children.length; k++) dots.children[k].className = k === at ? 'on' : '';
+    }, { passive: true });
+  }
+  document.querySelectorAll('[data-swipe]').forEach(function (list) { followDots(list, list.nextElementSibling); });
 
   // ── Live Google reviews: fetched only when the visitor scrolls near them ──
   var rv = document.querySelector('[data-reviews]');
@@ -247,11 +272,7 @@
         if (d.reviews.length > 1) {
           d.reviews.forEach(function (r, k) { dots.appendChild(el('span', k ? '' : 'on')); });
           dots.hidden = false;
-          list.addEventListener('scroll', function () {
-            var end = list.scrollLeft + list.clientWidth >= list.scrollWidth - 4;
-            var at = end ? list.children.length - 1 : Math.round(list.scrollLeft / (list.children[1].offsetLeft - list.children[0].offsetLeft));
-            for (var k = 0; k < dots.children.length; k++) dots.children[k].className = k === at ? 'on' : '';
-          }, { passive: true });
+          followDots(list, dots);
         }
       }).catch(function () { fallback.hidden = false; });
     }, { rootMargin: '600px' });

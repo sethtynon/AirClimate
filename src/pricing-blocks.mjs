@@ -57,12 +57,12 @@ export function priceCalc({ system = 'ac-furnace' } = {}) {
     </div>
     <button class="btn btn-primary btn-block" type="button" data-pc-open aria-expanded="false" aria-controls="${id}-lead">Book a free in-home visit</button>
     <a class="pc-call" href="${B.phoneHref}">${icon('phone', 'ico ico-sm')}Or call ${B.phone}</a>
-    <form class="pc-lead" id="${id}-lead" ${netlifyAttrs('price-estimate')} data-lead-form data-label="Request my visit" novalidate hidden>
+    <form class="pc-lead" id="${id}-lead" ${netlifyAttrs('price-estimate')} data-lead-form data-label="Request my visit" hidden>
       ${netlifyHidden('price-estimate')}
       <p class="pc-lead-h">We’ll call to set up your visit.</p>
       <div class="field"><label for="${id}-name">Name</label><input id="${id}-name" name="name" autocomplete="name" required></div>
       <div class="field-row">
-        <div class="field"><label for="${id}-phone">Phone</label><input id="${id}-phone" name="phone" type="tel" autocomplete="tel" required></div>
+        <div class="field"><label for="${id}-phone">Phone</label><input id="${id}-phone" name="phone" type="tel" autocomplete="tel" minlength="10" required></div>
         <div class="field"><label for="${id}-zip">ZIP code</label><input id="${id}-zip" name="zip" inputmode="numeric" autocomplete="postal-code" required pattern="[0-9]{5}" maxlength="5"></div>
       </div>
       <input type="hidden" name="interest" value="New system estimate" data-pc-interest>
@@ -110,10 +110,15 @@ export const systemFaq = (key, where = 'Stockton') => {
     a: `The estimated price for a ${s.full} in ${where} is ${usd(p[0])} to ${usd(p.at(-1))} for a ${z} system, depending on the equipment level. Sizes from ${sizes[0].label} to ${sizes.at(-1).label} run ${usd(lo)} to ${usd(hi)}. ${disclaimerFor(s).join(' ')}`,
   };
 };
+
+// Cost question for the FAQ page (service pages show the price in the page itself).
 export const withCostFaq = (s) => (servicePricing[s.slug] ? [systemFaq(servicePricing[s.slug]), ...s.faqs] : s.faqs);
 
 export function servicePriceBlock(s) {
-  const key = servicePricing[s.slug];
+  const key = servicePricing[s.slug], l = s.priceLine;
+  // Overview and first-time install pages show one estimate line. Replacement pages show the full table and calculator.
+  if (l) return `<h2>What to budget</h2>
+        <p>${esc(l.before)} <strong>${priceSpan(l.system)}</strong>. ${esc(l.after)} These are estimates, and we confirm your price at a free in-home visit. <a href="/pricing/">See prices and details</a></p>`;
   return key ? `<h2>What it costs in Stockton</h2>
         ${systemTable(systemByKey[key])}
         <p class="ptable-note">Updated ${pricesUpdated}. <a href="/pricing/">See all prices</a></p>` : '';
@@ -131,7 +136,7 @@ const offer = (s) => ({
   '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name }, description: disclaimerFor(s).join(' '),
   priceSpecification: { '@type': 'PriceSpecification', priceCurrency: 'USD', minPrice: span(s)[0], maxPrice: span(s)[1] },
 });
-export const serviceOffers = (s) => (servicePricing[s.slug] ? offer(systemByKey[servicePricing[s.slug]]) : undefined);
+export const serviceOffers = (s) => (servicePricing[s.slug] && !s.priceLine ? offer(systemByKey[servicePricing[s.slug]]) : undefined);
 export const priceCatalogSchema = () => ({
   '@context': 'https://schema.org', '@type': 'OfferCatalog', '@id': url('/pricing/#catalog'), name: 'New heating and air conditioning system prices in Stockton, CA', url: url('/pricing/'),
   itemListElement: systems.map(offer),

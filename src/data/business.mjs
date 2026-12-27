@@ -14,7 +14,7 @@ export const business = {
   radiusMiles: 40,
   address: { street: '5922 Mitchler Ave', city: 'Stockton', region: 'CA', zip: '95207' },
   addressLine: '5922 Mitchler Ave, Stockton, CA 95207',
-  geo: { lat: 37.9577, lng: -121.2908 }, // Stockton city center
+  geo: { lat: 38.0018, lng: -121.3251 }, // 5922 Mitchler Ave (address point, matches the Census geocoder)
   siteUrl: 'https://callairclimate.com', // live domain (used for canonical URLs + sitemap). Must match the primary domain in Netlify.
   // Leads go to Netlify Forms (Netlify → Forms) and are emailed by Netlify's form notifications.
   // Only set this if you later want leads POSTed somewhere else instead (e.g. a CRM webhook).
@@ -56,14 +56,14 @@ export const business = {
       ],
     },
     {
+      key: 'first-repair', big: '$50 OFF', title: 'Your first repair', lead: 'Coupon: $50 off first repair of $500 or more',
+      text: 'AC or heater acting up? Take $50 off your first repair of $500 or more.',
+      details: ['First-time customers. One per household. Mention the coupon when booking. Can’t be combined with other offers. Not valid on tune-ups or new systems.'],
+    },
+    {
       key: 'second-quote', big: 'FREE', title: 'Second quote on a new system', lead: 'Coupon: free second quote',
       text: 'Already have a quote from someone else? We’ll come out, take a look and give you ours for free.',
       details: ['For homeowners who already have a quote from another company for a heating or air conditioning system.', 'We come to your home, look at your system and give you our own quote. The visit and the quote are both free.'],
-    },
-    {
-      key: 'replacement-quote', big: 'FREE', title: 'Quote on a full replacement', lead: 'Coupon: free replacement quote',
-      text: 'Thinking about replacing your whole system? The visit and the quote are free.',
-      details: ['For full system replacements.', 'We come to your home, look at what you have and give you a price for the new system. The visit and the quote are both free.'],
     },
   ],
 };

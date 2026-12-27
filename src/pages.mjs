@@ -9,7 +9,7 @@ import { cityPages } from './data/city-pages.mjs';
 import { cityFacts } from './data/city-facts.mjs';
 import { categoryPhoto, gallery } from './data/photos.mjs';
 import {
-  calcSection, systemTable, overviewTable, systemFaq, withCostFaq, servicePriceBlock, serviceOffers, pricingFaqs, priceCatalogSchema,
+  calcSection, systemTable, overviewTable, systemFaq, servicePriceBlock, withCostFaq, serviceOffers, pricingFaqs, priceCatalogSchema,
   systems, pricesUpdated, priceSpan,
 } from './pricing-blocks.mjs';
 import { servicePricing } from './data/pricing.mjs';
@@ -69,9 +69,8 @@ function specialsBlock() {
   return `<section class="section section-paper">
     <div class="wrap">
       ${sectionHead({ eyebrow: 'Specials & promotions', h: 'Ways to save on heating & air', cls: 'center' })}
-      <ul class="coupons">${B.specials.map((s) => `
+      <ul class="coupons" data-swipe>${B.specials.map((s) => `
         <li class="coupon">
-          <img src="/assets/img/logo-navy.png" alt="" width="680" height="226" loading="lazy" class="coupon-logo">
           <p class="coupon-big">${esc(s.big)}</p>
           ${s.was ? `<p class="coupon-was">${esc(s.was)}</p>` : ''}
           <p class="coupon-title">${esc(s.title)}</p>
@@ -83,6 +82,7 @@ function specialsBlock() {
           </details>
         </li>`).join('')}
       </ul>
+      <div class="rv-dots" aria-hidden="true">${B.specials.map((_, i) => `<span${i ? '' : ' class="on"'}></span>`).join('')}</div>
       <p class="coupon-call">Or call and mention the coupon.</p>
       <div class="btn-row center">${callBtn()}</div>
     </div>
@@ -272,10 +272,25 @@ ${footer(cities)}`;
 }
 
 // ═════════════ SERVICE DETAIL ═════════════
+// Pieces of a service page. A service can set `order` to choose and arrange them.
+const serviceBlocks = {
+  signs: (s) => `<h2>${esc(s.signsTitle)}</h2>
+        <ul class="checks">${s.signs.map((x) => `<li>${icon('check', 'ico ico-sm')}${esc(x)}</li>`).join('')}</ul>${s.crossLink ? `<p class="cross-link">${esc(s.crossLink.text)} <a href="${s.crossLink.href}">${esc(s.crossLink.label)}</a></p>` : ''}`,
+  sections: (s) => s.sections.map((sec) => `<h2>${esc(sec.h)}</h2><p>${esc(sec.p)}</p>`).join(''),
+  includes: (s) => `<div class="includes">
+          <h2>${esc(s.includesTitle)}</h2>
+          ${s.slug === 'ac-tune-up' ? tuneUp.groups.map((g) => `<h3>${esc(g.h)}</h3><ul class="checks">${g.items.map((x) => `<li>${icon('check', 'ico ico-sm')}${esc(x)}</li>`).join('')}</ul>`).join('') : `<ul class="checks">${s.includes.map((x) => `<li>${icon('check', 'ico ico-sm')}${esc(x)}</li>`).join('')}</ul>`}
+        </div>`,
+  compare: ({ compare: c }) => `<h2>${esc(c.h)}</h2>
+        <div class="ptable-wrap"><table class="ptable cmp"><thead><tr>${c.cols.map((x) => (x ? `<th scope="col">${esc(x)}</th>` : '<td></td>')).join('')}</tr></thead><tbody>${c.rows.map(([h, ...r]) => `<tr><th scope="row">${esc(h)}</th>${r.map((x) => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`,
+  steps: ({ steps: t }) => `<h2>${esc(t.h)}</h2>
+        <ol class="svc-steps">${t.items.map(([h, p]) => `<li><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join('')}</ol>`,
+  price: servicePriceBlock,
+};
 export function servicePage(s, cities) {
   const cat = categories.find((c) => c.key === s.category);
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'Services', path: '/services/' }, ...(cat ? [{ name: cat.name, path: catLink(cat) }] : []), { name: s.name, path: svcLink(s) }];
-  const faqs = withCostFaq(s);
+  const faqs = s.faqs;
   const related = s.related.map((r) => serviceBySlug[r]).filter(Boolean);
   const schema = [
     { '@context': 'https://schema.org', '@type': 'Service', name: s.name, serviceType: s.name, description: s.metaDesc,
@@ -290,14 +305,7 @@ ${header(s.category)}
   <section class="section section-cream">
     <div class="wrap content-grid">
       <article class="prose">
-        <h2>${esc(s.signsTitle)}</h2>
-        <ul class="checks">${s.signs.map((x) => `<li>${icon('check', 'ico ico-sm')}${esc(x)}</li>`).join('')}</ul>
-        ${s.sections.map((sec) => `<h2>${esc(sec.h)}</h2><p>${esc(sec.p)}</p>`).join('')}
-        <div class="includes">
-          <h2>${esc(s.includesTitle)}</h2>
-          ${s.slug === 'ac-tune-up' ? tuneUp.groups.map((g) => `<h3>${esc(g.h)}</h3><ul class="checks">${g.items.map((x) => `<li>${icon('check', 'ico ico-sm')}${esc(x)}</li>`).join('')}</ul>`).join('') : `<ul class="checks">${s.includes.map((x) => `<li>${icon('check', 'ico ico-sm')}${esc(x)}</li>`).join('')}</ul>`}
-        </div>
-        ${servicePriceBlock(s)}
+        ${(s.order || ['signs', 'sections', 'includes', 'price']).map((k) => serviceBlocks[k](s)).join('\n        ')}
         ${s.slug === 'ac-tune-up' ? `<h2>What’s not included</h2><p>${esc(tuneUp.details.at(-1))}</p><a class="urgent-strip strip-navy" href="/contact/?offer=tune-up#book">${icon('tag')}<span><b>First-time customers: $87 system tune-up, per system.</b> Normally $150. Use this coupon when you book.</span>${icon('arrow', 'ico ico-sm')}</a>` : ''}
         ${s.slug.startsWith('commercial') ? `<a class="urgent-strip strip-navy" href="/property-management-hvac/">${icon('building')}<span><b>Manage rentals or apartments?</b> Ask for our property manager price sheet.</span>${icon('arrow', 'ico ico-sm')}</a>` : ''}
         <h2>Questions about ${esc(lc(s.name))}</h2>
@@ -309,7 +317,7 @@ ${header(s.category)}
       </aside>
     </div>
   </section>
-  ${servicePricing[s.slug] ? calcSection({ system: servicePricing[s.slug], from: 'paper', h: 'Price it out for your home' }) : ''}
+  ${servicePricing[s.slug] && !s.priceLine ? calcSection({ system: servicePricing[s.slug], from: 'paper', h: 'Price it out for your home' }) : ''}
   ${related.length ? `<section class="section section-paper">
     <div class="wrap">
       ${sectionHead({ eyebrow: 'Related services', h: 'You might also need', cls: 'center' })}
@@ -537,7 +545,7 @@ ${header('about')}
   ${subhero({ crumbs, h1: 'Book service', lead: 'Answer a few quick questions and we’ll call you back to confirm a time. Or call — it’s the fastest way to reach us.', img: photo('condenser-blue', 1600, 700), eyebrow: 'Contact', actions: false })}
   <section class="section section-cream">
     <div class="wrap contact-grid">
-      <div class="contact-quiz" id="book">${(B.specials || []).map((s) => `<p class="offer-note" data-offer="${s.key}" data-lead="${esc(s.lead)}" hidden>${icon('tag', 'ico ico-sm')}<span><b>Your coupon: ${esc(s.big === 'FREE' ? `Free ${s.title.toLowerCase()}` : `${s.big} ${s.title.toLowerCase()}`)}</b> ${esc(s.details[s.details.length - 1])}</span></p>`).join('')}${quiz({ steps: generalSteps, title: 'Book online', interest: 'Website booking' })}</div>
+      <div class="contact-quiz" id="book">${(B.specials || []).map((s) => `<p class="offer-note" data-offer="${s.key}" data-lead="${esc(s.lead)}" hidden>${icon('tag', 'ico ico-sm')}<span><b>Your coupon: ${esc(s.big === 'FREE' ? `Free ${s.title.toLowerCase()}` : `${s.big} ${s.title.toLowerCase()}`)}</b> ${esc((s.key === 'first-repair' ? 'For repairs of $500 or more. ' : '') + s.details[s.details.length - 1])}</span></p>`).join('')}${quiz({ steps: generalSteps, title: 'Book online', interest: 'Website booking' })}</div>
       <div class="contact-info">
         <a class="big-phone" href="${B.phoneHref}">${icon('phone')}<span><small>Call or text</small>${B.phone}</span></a>
         <dl class="facts">
