@@ -1,10 +1,13 @@
 // Pricing blocks: the instant price calculator, price tables, cost FAQs and price schema.
-import { systems, systemByKey, servicePricing, disclaimers, disclaimerFor, smallPackageNote, pricesUpdated, usd } from './data/pricing.mjs';
+import { systems, systemByKey, servicePricing, disclaimers, disclaimerFor, smallNote, smallPackageNote, pricesUpdated, usd } from './data/pricing.mjs';
 import { esc, url, icon, sectionHead, netlifyAttrs, netlifyHidden, B } from './layout.mjs';
 
 const rows = (s) => s.prices.filter(Boolean);
 const span = (s) => [rows(s)[0][0], rows(s).at(-1).at(-1)]; // lowest and highest price for a system
 export const priceSpan = (key) => span(systemByKey[key]).map(usd).join(' to ');
+const noteFor = (s) => (s.smallAs2 ? smallNote : s.packaged ? smallPackageNote : '');
+// "Good (Bryant ...)" or, for one-option systems, just the description.
+const levelText = (l) => (l.name ? `${l.name}${l.hint ? ` (${l.hint})` : ''}` : l.hint);
 const paras = (list) => list.map((x) => `<p>${esc(x)}</p>`).join('');
 
 // ───────────── CALCULATOR ─────────────
@@ -14,8 +17,7 @@ export function priceCalc({ system = 'ac-furnace' } = {}) {
   const s0 = systemByKey[system];
   const z0 = s0.sizes[s0.def];
   const data = {
-    note: smallPackageNote,
-    systems: systems.map((s) => ({ key: s.key, name: s.name, sizes: s.sizes, def: s.def, levels: s.levels, prices: s.prices, disc: disclaimerFor(s) })),
+    systems: systems.map((s) => ({ key: s.key, name: s.name, sizes: s.sizes, def: s.def, levels: s.levels, prices: s.prices, note: noteFor(s), disc: disclaimerFor(s) })),
   };
   return `
 <div class="pc" data-price-calc>
@@ -40,7 +42,7 @@ export function priceCalc({ system = 'ac-furnace' } = {}) {
       <input class="pc-range" id="${id}-size" type="range" min="0" max="${s0.sizes.length - 1}" step="1" value="${s0.def}" data-pc="size" aria-valuetext="${esc(`${z0.label}, ${z0.home}`)}">
       <p class="pc-hint">Not sure? Go by the size of your home. We measure at the visit.</p>
     </div>
-    <fieldset class="pc-set"><legend>Which level of equipment?</legend>
+    <fieldset class="pc-set" data-pc-levels${s0.levels.length > 1 ? '' : ' hidden'}><legend>Which level of equipment?</legend>
       <div class="pc-opts pc-opts-3">${[0, 1, 2].map((i) => `
         <label class="pc-opt" data-pc-level${s0.levels[i] ? '' : ' hidden'}><input type="radio" name="${id}-level" value="${i}"${i ? '' : ' checked'} data-pc="level"><span><span class="pc-opt-t"><b>${esc(s0.levels[i]?.name || '')}</b><small>${esc(s0.levels[i]?.hint || '')}</small></span></span></label>`).join('')}
       </div>
@@ -52,8 +54,8 @@ export function priceCalc({ system = 'ac-furnace' } = {}) {
       <p class="pc-k">Estimated price</p>
       <p class="pc-price" data-pc-price>${usd(s0.prices[s0.def][0])}</p>
       <div class="pc-disc" data-pc-disc>${paras(disclaimerFor(s0))}</div>
-      <p class="pc-what" data-pc-what>${esc(`${s0.name}, ${z0.label}, ${s0.levels[0].name}${s0.levels[0].hint ? ` (${s0.levels[0].hint})` : ''}`)}</p>
-      <p class="pc-note" data-pc-note hidden>${esc(smallPackageNote)}</p>
+      <p class="pc-what" data-pc-what>${esc(`${s0.name}, ${z0.label}, ${levelText(s0.levels[0])}`)}</p>
+      <p class="pc-note" data-pc-note hidden></p>
     </div>
     <button class="btn btn-primary btn-block" type="button" data-pc-open aria-expanded="false" aria-controls="${id}-lead">Book a free in-home visit</button>
     <a class="pc-call" href="${B.phoneHref}">${icon('phone', 'ico ico-sm')}Or call ${B.phone}</a>
@@ -93,9 +95,9 @@ const table = (caption, headRow, body) => `<div class="ptable-wrap" tabindex="0"
   <tbody>${body.map(([a, ...r]) => `<tr><th scope="row">${esc(a)}</th>${r.map((x) => `<td class="num">${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 const discBlock = (inner) => `<div class="pdisc">${inner}</div>`;
 
-export const systemTable = (s, where = 'Stockton, CA') => `${table(`${s.name} prices in ${where}`, ['Size', ...s.levels.map((l) => esc(l.name))],
-    s.sizes.map((z, i) => s.prices[i] && [z.label, ...s.prices[i].map(usd)]).filter(Boolean))}
-  ${discBlock(`${s.levels[0].hint ? `<ul>${s.levels.map((l) => `<li><b>${esc(l.name)}:</b> ${esc(l.hint)}</li>`).join('')}</ul>` : ''}${paras(disclaimerFor(s))}`)}`;
+export const systemTable = (s, where = 'Stockton, CA') => `${table(`${s.name} prices in ${where}`, ['Size', ...s.levels.map((l) => esc(l.name || 'Price'))],
+    s.sizes.map((z, i) => (s.prices[i] ? [z.label, ...s.prices[i].map(usd)] : s.smallAs2 && [`${z.label}*`, ...s.prices[i + 1].map(usd)])).filter(Boolean))}
+  ${discBlock(`${s.smallAs2 ? `<p>* ${esc(smallNote)}</p>` : ''}${s.levels.length === 1 ? `<p><b>Equipment:</b> ${esc(s.levels[0].hint)}</p>` : s.levels[0].hint ? `<ul>${s.levels.map((l) => `<li><b>${esc(l.name)}:</b> ${esc(l.hint)}</li>`).join('')}</ul>` : ''}${paras(disclaimerFor(s))}`)}`;
 
 export const overviewTable = (where = 'Stockton, CA') => `${table(`New system prices in ${where}`, ['System', 'Lowest', 'Highest'],
     systems.map((s) => [s.name, ...span(s).map(usd)]))}
@@ -107,7 +109,7 @@ export const systemFaq = (key, where = 'Stockton') => {
   const sizes = s.sizes.filter((_, i) => s.prices[i]);
   return {
     q: `How much does a ${s.full} cost in ${where}?`,
-    a: `The estimated price for a ${s.full} in ${where} is ${usd(p[0])} to ${usd(p.at(-1))} for a ${z} system, depending on the equipment level. Sizes from ${sizes[0].label} to ${sizes.at(-1).label} run ${usd(lo)} to ${usd(hi)}. ${disclaimerFor(s).join(' ')}`,
+    a: `The estimated price for a ${s.full} in ${where} is ${p.length > 1 ? `${usd(p[0])} to ${usd(p.at(-1))} for a ${z} system, depending on the equipment level` : `${usd(p[0])} for ${/^8/.test(z) ? 'an' : 'a'} ${z} ${s.key === 'furnace' ? 'furnace' : 'system'}`}. Sizes from ${sizes[0].label} to ${sizes.at(-1).label} run ${usd(lo)} to ${usd(hi)}. ${disclaimerFor(s).join(' ')}`,
   };
 };
 

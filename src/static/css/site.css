@@ -60,10 +60,10 @@ p { margin: 0 0 1em; }
 }
 .btn:hover { transform: translateY(-3px); box-shadow: var(--sh-2); }
 .btn:active { transform: translateY(0) scale(.97); box-shadow: none; }
-.btn-book { background: var(--slate-pale); color: var(--navy); }
-.btn-book:hover { background: #fff; }
-.btn-primary { background: var(--orange); color: #fff; border-color: var(--orange); box-shadow: inset 0 -3px 0 rgb(169 71 57 / .55); }
-.btn-primary:hover { background: #E7803F; }
+.btn-pale { background: var(--slate-pale); color: var(--navy); }
+.btn-pale:hover { background: #fff; }
+.btn-primary, .btn-book { background: var(--orange); color: #fff; border-color: var(--orange); box-shadow: inset 0 -3px 0 rgb(169 71 57 / .55); }
+.btn-primary:hover, .btn-book:hover { background: #E7803F; }
 .btn-outline { background: transparent; color: var(--navy); }
 .btn-outline:hover { background: #fff; }
 .btn-outline-light { background: transparent; color: var(--cream); border-color: var(--cream); }
@@ -518,6 +518,18 @@ a.rv-name:active { color: var(--brick); }
 .pc-lead { margin-top: var(--s4); background: #fff; color: var(--ink); border-radius: var(--r-md); padding: var(--s5); }
 .pc-lead-h { font-weight: 700; line-height: 1.35; margin-bottom: var(--s3); }
 .hero-price { margin: var(--s5) 0 0; }
+.diag-fee { display: flex; align-items: center; gap: 8px; margin: var(--s3) 0 0; font-weight: 700; }
+.diag-fee .ico { flex: none; color: var(--orange); }
+.subhero .diag-fee { margin-top: var(--s4); font-size: 1.1rem; color: #fff; }
+/* Live Google rating. The space is held so nothing jumps when it loads. */
+.hero-rating { display: flex; width: fit-content; align-items: center; gap: 8px; min-height: 44px; margin: calc(-1 * var(--s3)) 0 var(--s3); color: var(--navy); text-decoration: none; visibility: hidden; border-radius: 6px; }
+.hero-rating.on { visibility: visible; }
+.hero-rating[hidden] { display: none; }
+.hero-rating b { font-family: var(--f-display); font-weight: 800; font-size: 20px; line-height: 1; }
+.hero-rating .review-stars { margin: 0; }
+.hero-rating:hover .gmp { text-decoration: underline; }
+.hero-rating:active { opacity: .75; }
+.hero-rating:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
 
 .pm-steps { margin: 0; padding-left: 22px; display: grid; gap: var(--s3); }
 .pm-steps li::marker { font-family: var(--f-display); font-weight: 800; color: var(--orange); }

@@ -111,7 +111,7 @@ function areasSection(cities, { from = 'paper', limit = 16 } = {}) {
         ${mapFrame()}
         <div>
           ${cityPills(cities.slice(0, limit))}
-          <div class="btn-row">${bookBtn('View all areas', '/service-areas/')}${callBtn()}</div>
+          <div class="btn-row"><a class="btn btn-pale" href="/service-areas/">View all areas</a>${callBtn()}</div>
         </div>
       </div>
     </div>
@@ -123,7 +123,7 @@ const homeFaqs = [
   { q: 'What areas does Air Climate serve?', a: `We’re based in Stockton and serve homes and businesses across the area — including Lodi, Manteca, Tracy, Lathrop, Modesto, Galt, Elk Grove, Brentwood and the foothills out to Jackson and San Andreas.` },
   { q: 'Are you licensed?', a: `Yes. Air Climate Heating & Cooling is a licensed California contractor, license #${B.license}. You can verify any contractor license on the CSLB website.` },
   { q: 'Do you work on all brands?', a: 'Yes — Carrier, Trane, Lennox, Goodman, Rheem, Ruud, Bryant, American Standard, Daikin, Mitsubishi and most others.' },
-  { q: 'Do you charge for estimates on new systems?', a: 'In-home estimates for new heating and cooling systems are free. Repair visits include a diagnostic to find the actual problem before we quote.' },
+  { q: 'Do you charge for estimates on new systems?', a: 'In-home estimates for new heating and cooling systems are free. For repairs, the diagnostic fee is $80, and it’s credited toward your repair.' },
 ];
 
 // ═════════════ HOME ═════════════
@@ -149,11 +149,13 @@ ${header()}
     <div class="wrap hero-in">
       <div class="hero-copy">
         <p class="hero-chip">${icon('shield', 'ico ico-sm')}<span>Licensed California HVAC contractor <b>#${B.license}</b></span></p>
+        <a class="hero-rating" href="#reviews" data-rating></a>
         <h1><span class="h1-small">Stockton’s local</span> <span class="h1-big">Heating &amp; Air</span></h1>
         ${rule()}
         <p class="hero-lead">Heating and air conditioning repair, new systems and tune-ups for homes and businesses in Stockton, Lodi, Manteca, Tracy and nearby towns.</p>
         <div class="btn-row">${bookBtn()}<a class="hero-call" href="${B.phoneHref}"><span class="hero-call-ico">${icon('phone')}</span><span>Call ${B.phone}</span></a></div>
         <p class="hero-price"><a class="text-link" href="#price-calculator">${icon('tag', 'ico ico-sm')}See what a new system costs</a></p>
+        <p class="diag-fee">${icon('wrench', 'ico ico-sm')}<span>${esc(B.diagnosticFee)}</span></p>
       </div>
       <div class="hero-media">
         <span class="hero-photo"><img src="${photo('package-roof', 1000, 1100)}" alt="New rooftop package unit installed on a home" fetchpriority="high" width="1000" height="1100"><span class="tint" aria-hidden="true"></span></span>
@@ -673,7 +675,7 @@ export function pricingPage(cities) {
 ${body()}
 ${header('pricing')}
 <main id="main">
-  ${subhero({ crumbs, h1: 'Heating and air prices in Stockton', lead: 'See estimated prices for a new system before you call.', img: photo('package-roof-wide', 1600, 700), actions: false })}
+  ${subhero({ crumbs, h1: 'Heating and air prices in Stockton', lead: 'See estimated prices for a new system before you call.', img: photo('package-roof-wide', 1600, 700), actions: false, extra: `<p class="diag-fee">${icon('wrench', 'ico ico-sm')}<span>${esc(B.diagnosticFee)}</span></p>` })}
   ${calcSection({ from: 'cream', h: 'Price out your new system', p: 'Pick what you have and the price updates as you go.', more: false })}
   <section class="section section-paper">
     <div class="wrap narrow prose">

@@ -68,7 +68,7 @@ export const landingPages = [
     points: ['All brands of central AC repaired', 'Upfront pricing — approved by you first', 'Common parts carried on the truck', 'Licensed and insured, CA Lic. #1081315'],
     faqs: [
       { q: 'How fast can you come out?', a: 'Finish the quick questions or call, and we’ll give you the soonest available time. Urgent calls for seniors, infants and medical needs get priority.' },
-      { q: 'Do you charge to diagnose?', a: 'There’s a diagnostic visit to find the actual problem. You’ll know the repair price before any work is done.' },
+      { q: 'Do you charge to diagnose?', a: 'Yes. The diagnostic fee is $80, and it’s credited toward your repair. You’ll know the repair price before any work is done.' },
       { q: 'Should I keep running my AC?', a: 'If it’s blowing warm air or iced up, turn it off. Running it can turn a small repair into a big one.' },
     ],
   },

@@ -127,16 +127,18 @@
           el.hidden = !l;
           if (l) { el.querySelector('b').textContent = l.name; el.querySelector('small').textContent = l.hint; }
         });
+        $('[data-pc-levels]').hidden = s.levels.length < 2;
+        $('[data-pc-note]').textContent = s.note;
         $('[data-pc-disc]').innerHTML = '';
         s.disc.forEach(function (x) { var p = document.createElement('p'); p.textContent = x; $('[data-pc-disc]').appendChild(p); });
         $('[data-pc-disc-field]').value = s.disc.join(' ');
         last = s;
       }
       var i = +range.value, size = s.sizes[i], lvl = s.levels[+value('level')];
-      var bumped = !s.prices[i]; // packaged systems have no 1.5 ton: show the 2 ton price
+      var bumped = !s.prices[i]; // no 1.5 ton price: show the 2 ton price
       if (bumped) i += 1;
       var price = '$' + s.prices[i][+value('level')].toLocaleString('en-US');
-      var what = s.name + ', ' + s.sizes[i].label + ', ' + lvl.name + (lvl.hint ? ' (' + lvl.hint + ')' : '');
+      var what = s.name + ', ' + s.sizes[i].label + ', ' + (lvl.name ? lvl.name + (lvl.hint ? ' (' + lvl.hint + ')' : '') : lvl.hint);
       range.style.setProperty('--p', (range.value / range.max * 100) + '%');
       range.setAttribute('aria-valuetext', size.label + ', ' + size.home);
       $('[data-pc-size]').textContent = size.label;
@@ -228,7 +230,12 @@
   }
   document.querySelectorAll('[data-swipe]').forEach(function (list) { followDots(list, list.nextElementSibling); });
 
-  // ── Live Google reviews: fetched only when the visitor scrolls near them ──
+  // ── Live Google reviews: one request per page, shared by the rating up top and the review cards ──
+  var rvData = null;
+  function getReviews() {
+    if (!rvData) rvData = fetch('/api/reviews').then(function (r) { if (!r.ok) throw 0; return r.json(); });
+    return rvData;
+  }
   var rv = document.querySelector('[data-reviews]');
   if (rv && window.fetch && 'IntersectionObserver' in window) {
     var fallback = rv.querySelector('[data-rv-fallback]'); fallback.hidden = true;
@@ -256,10 +263,16 @@
       }
       return li;
     };
+    var top = document.querySelector('[data-rating]');
+    if (top) getReviews().then(function (d) {
+      if (!d.rating) throw 0;
+      top.appendChild(el('b', '', Number(d.rating).toFixed(1))); top.appendChild(stars(d.rating));
+      top.appendChild(el('span', 'gmp', 'Google Maps')); top.classList.add('on');
+    }).catch(function () { top.hidden = true; });
     var seen = new IntersectionObserver(function (en) {
       if (!en.some(function (x) { return x.isIntersecting; })) return;
       seen.disconnect();
-      fetch('/api/reviews').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+      getReviews().then(function (d) {
         if (!d.reviews || !d.reviews.length) throw 0;
         var score = rv.querySelector('[data-rv-score]'), list = rv.querySelector('[data-rv-list]');
         score.appendChild(el('b', '', Number(d.rating).toFixed(1))); score.appendChild(stars(d.rating));

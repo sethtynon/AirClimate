@@ -43,6 +43,8 @@ export const business = {
   googlePlaceId: 'ChIJvSNkzg-k6WwRqmUT-Fos2qI',
   // Coupons on the home page. `details` is the fine print that opens on tap; `lead` is what the lead email says.
   // Delete all to hide the section.
+  // Shown on the home page and at the top of the pricing page.
+  diagnosticFee: '$80 Diagnostic fee, credited toward your repair.',
   specials: [
     {
       key: 'tune-up', big: '$87', was: 'Per system. Normally $150.', title: 'First-time system tune-up', lead: 'Coupon: $87 first-time system tune-up',

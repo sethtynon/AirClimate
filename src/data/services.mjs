@@ -46,7 +46,7 @@ export const services = [
       { h: 'Repair or replace?', p: 'If your system is under 10 years old, repair is almost always the right call. Past 12–15 years — especially units still running R-22 refrigerant — we’ll show you the repair cost next to the cost of a new system so you can decide with real numbers, not a sales pitch.' },
     ],
     faqs: [
-      { q: 'How much does AC repair cost?', a: 'It depends on the part and the labor involved. You’ll get an exact price after diagnosis and before any work starts — no surprises on the invoice.' },
+      { q: 'How much does AC repair cost?', a: 'It depends on the part and the labor involved. The diagnostic fee is $80, and it’s credited toward your repair. You’ll get an exact price after diagnosis and before any work starts — no surprises on the invoice.' },
       { q: 'Do you repair all brands?', a: 'Yes. We service Carrier, Trane, Lennox, Goodman, Rheem, Ruud, American Standard, Bryant, Daikin and most other central air brands.' },
       { q: 'My AC is running but not cooling. Should I keep it on?', a: 'Turn it off. Running a system with a frozen coil or failing compressor can turn a small repair into a big one. Check the filter and breaker, then give us a call.' },
     ],
